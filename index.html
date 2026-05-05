@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[GT101] Meetings 3 & 4 — Comprehensive Exam Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --purple: #673ab7;
+    --purple-dark: #512da8;
+    --purple-light: #f0ebf8;
+    --green: #0f9d58;
+    --green-bg: #e6f4ea;
+    --red: #d93025;
+    --red-bg: #fce8e6;
+    --yellow: #f9ab00;
+    --yellow-bg: #fef7e0;
+    --gray: #5f6368;
+    --gray-light: #dadce0;
+    --bg: #f0ebf8;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: var(--bg);
+    color: #202124;
+    padding-bottom: 100px;
+  }
+  .top-bar { height: 10px; background: var(--purple); }
+
+  .header-card {
+    max-width: 770px;
+    margin: 24px auto 18px;
+    background: var(--card-bg);
+    border-top: 10px solid var(--purple);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(60,64,67,0.15);
+  }
+  .header-card h1 { font-size: 26px; font-weight: 400; margin: 0 0 8px; color: #202124; }
+  .header-card .subtitle { color: var(--gray); font-size: 14px; margin-bottom: 12px; line-height: 1.5; }
+  .header-card .required-note { color: var(--red); font-size: 13px; margin-top: 16px; border-top: 1px solid var(--gray-light); padding-top: 12px; }
+
+  .section-header {
+    max-width: 770px;
+    margin: 18px auto 10px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: 0 1px 3px rgba(60,64,67,0.15);
+    border-left: 6px solid var(--purple);
+  }
+  .section-header h2 { margin: 0; font-size: 18px; font-weight: 500; color: var(--purple-dark); }
+  .section-header .section-meta { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  .question-card {
+    max-width: 770px;
+    margin: 12px auto;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(60,64,67,0.15);
+    border-left: 4px solid transparent;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .question-card.correct { border-left-color: var(--green); background: var(--green-bg); }
+  .question-card.wrong { border-left-color: var(--red); background: var(--red-bg); }
+  .question-card.skipped { border-left-color: var(--yellow); background: var(--yellow-bg); }
+
+  .question-text {
+    font-size: 16px; font-weight: 400; color: #202124;
+    margin-bottom: 14px; line-height: 1.5;
+  }
+  .question-text .qnum { color: var(--purple-dark); font-weight: 500; margin-right: 6px; }
+  .required { color: var(--red); margin-left: 4px; }
+
+  .options { list-style: none; padding: 0; margin: 0; }
+  .option {
+    display: flex; align-items: center; padding: 7px 4px;
+    cursor: pointer; border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+  .option:hover { background: rgba(103,58,183,0.06); }
+  .option input[type="radio"] {
+    appearance: none; -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border: 2px solid var(--gray);
+    border-radius: 50%;
+    margin-right: 12px;
+    cursor: pointer; flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s ease;
+  }
+  .option input[type="radio"]:checked { border-color: var(--purple); }
+  .option input[type="radio"]:checked::after {
+    content: ''; position: absolute;
+    top: 3px; left: 3px;
+    width: 8px; height: 8px;
+    background: var(--purple); border-radius: 50%;
+  }
+  .option-label { font-size: 14px; color: #202124; flex: 1; }
+
+  .option.user-correct .option-label { color: var(--green); font-weight: 500; }
+  .option.user-correct::after { content: '✓'; color: var(--green); font-weight: 700; margin-left: 8px; }
+  .option.user-wrong .option-label { color: var(--red); text-decoration: line-through; }
+  .option.user-wrong::after { content: '✗'; color: var(--red); font-weight: 700; margin-left: 8px; }
+  .option.correct-answer:not(.user-correct) .option-label { color: var(--green); font-weight: 500; }
+  .option.correct-answer:not(.user-correct)::after { content: '← Correct answer'; color: var(--green); font-size: 12px; font-weight: 500; margin-left: 8px; }
+
+  .score-panel {
+    max-width: 770px;
+    margin: 24px auto;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 12px rgba(103,58,183,0.3);
+    display: none;
+  }
+  .score-panel.show { display: block; animation: slideDown 0.4s ease; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  .score-panel h2 { margin: 0 0 12px; font-size: 24px; font-weight: 500; }
+  .score-big { font-size: 48px; font-weight: 300; margin: 8px 0; }
+  .score-pct { font-size: 20px; opacity: 0.95; margin-bottom: 16px; }
+  .score-breakdown {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+  }
+  .breakdown-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .breakdown-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-correct { background: #81c995; }
+  .dot-wrong { background: #f28b82; }
+  .dot-skipped { background: #fdd663; }
+
+  .submit-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid var(--gray-light);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    z-index: 50;
+    flex-wrap: wrap;
+  }
+  .progress-text { font-size: 14px; color: var(--gray); font-weight: 500; }
+  .progress-text strong { color: var(--purple-dark); }
+  .btn-group { display: flex; gap: 10px; }
+  .btn {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 4px; border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.25px;
+  }
+  .btn-primary { background: var(--purple); color: white; }
+  .btn-primary:hover { background: var(--purple-dark); box-shadow: 0 2px 6px rgba(103,58,183,0.4); }
+  .btn-primary:disabled { background: var(--gray-light); color: var(--gray); cursor: not-allowed; box-shadow: none; }
+  .btn-secondary { background: white; color: var(--purple); border: 1px solid var(--gray-light); }
+  .btn-secondary:hover { background: var(--purple-light); }
+
+  @media (max-width: 600px) {
+    .header-card, .question-card, .section-header, .score-panel {
+      margin-left: 12px; margin-right: 12px; padding: 18px;
+    }
+    .header-card h1 { font-size: 20px; }
+    .question-text { font-size: 15px; }
+    .submit-bar { padding: 10px 14px; }
+    .btn { padding: 8px 16px; font-size: 13px; }
+    .progress-text { font-size: 13px; }
+    .score-big { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="header-card">
+  <h1>[GT101] Meetings 3 & 4 — Comprehensive Exam Quiz</h1>
+  <div class="subtitle">Built directly from the official Meeting 3 and Meeting 4 slides. Covers Chapter 9 (Critical Thinking), Chapter 12 (Test Prep & Test Taking), Chapter 4 (Application Software), and Chapter 5 (System Software, Utilities, File Management). <strong>225 exam-worthy questions.</strong></div>
+  <div class="required-note">* Indicates required question</div>
+</div>
+
+<div id="score-panel" class="score-panel">
+  <h2>Your Score</h2>
+  <div class="score-big" id="score-big">—</div>
+  <div class="score-pct" id="score-pct">—</div>
+  <div class="score-breakdown">
+    <div class="breakdown-item"><span class="breakdown-dot dot-correct"></span><span><strong id="b-correct">0</strong> correct</span></div>
+    <div class="breakdown-item"><span class="breakdown-dot dot-wrong"></span><span><strong id="b-wrong">0</strong> wrong</span></div>
+    <div class="breakdown-item"><span class="breakdown-dot dot-skipped"></span><span><strong id="b-skipped">0</strong> skipped</span></div>
+  </div>
+</div>
+
+<form id="quiz-form" autocomplete="off">
+<div class="section-header"><h2>Chapter 9 — Critical Thinking</h2><div class="section-meta">Meeting 3 · 55 questions</div></div>
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">1.</span>Critical thinking is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q1" value="a"><span class="option-label">a. Memorizing facts quickly</span></label></li>
+    <li><label class="option"><input type="radio" name="q1" value="b"><span class="option-label">b. Gathering information, weighing it for accuracy and appropriateness, and making a rational decision based on the facts</span></label></li>
+    <li><label class="option"><input type="radio" name="q1" value="c"><span class="option-label">c. Trusting your gut feeling</span></label></li>
+    <li><label class="option"><input type="radio" name="q1" value="d"><span class="option-label">d. Repeating what others say</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">2.</span>Critical thinking is described as a logical, rational, systematic thought process.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q2" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q2" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">3.</span>Why do we need critical thinking?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q3" value="a"><span class="option-label">a. To memorize information</span></label></li>
+    <li><label class="option"><input type="radio" name="q3" value="b"><span class="option-label">b. To understand, analyze, and evaluate information to take a decision or solve a problem</span></label></li>
+    <li><label class="option"><input type="radio" name="q3" value="c"><span class="option-label">c. To impress others</span></label></li>
+    <li><label class="option"><input type="radio" name="q3" value="d"><span class="option-label">d. To finish work faster without thinking</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">4.</span>The R.E.D. Model ensures that you are using:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q4" value="a"><span class="option-label">a. Memorization</span></label></li>
+    <li><label class="option"><input type="radio" name="q4" value="b"><span class="option-label">b. Critical thinking</span></label></li>
+    <li><label class="option"><input type="radio" name="q4" value="c"><span class="option-label">c. Cheating</span></label></li>
+    <li><label class="option"><input type="radio" name="q4" value="d"><span class="option-label">d. Plagiarism</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">5.</span>How many steps are in the R.E.D. Model as taught in this chapter?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q5" value="a"><span class="option-label">a. Three</span></label></li>
+    <li><label class="option"><input type="radio" name="q5" value="b"><span class="option-label">b. Four</span></label></li>
+    <li><label class="option"><input type="radio" name="q5" value="c"><span class="option-label">c. Five</span></label></li>
+    <li><label class="option"><input type="radio" name="q5" value="d"><span class="option-label">d. Six</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">6.</span>Step 1 of the R.E.D. Model is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q6" value="a"><span class="option-label">a. Recognize Assumptions</span></label></li>
+    <li><label class="option"><input type="radio" name="q6" value="b"><span class="option-label">b. Stop and Think</span></label></li>
+    <li><label class="option"><input type="radio" name="q6" value="c"><span class="option-label">c. Evaluate Information</span></label></li>
+    <li><label class="option"><input type="radio" name="q6" value="d"><span class="option-label">d. Plan of Action</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">7.</span>In Step 1 (Stop and Think), you should do all the following EXCEPT:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q7" value="a"><span class="option-label">a. Stop all distractions</span></label></li>
+    <li><label class="option"><input type="radio" name="q7" value="b"><span class="option-label">b. Pause and take a breath</span></label></li>
+    <li><label class="option"><input type="radio" name="q7" value="c"><span class="option-label">c. Focus your thoughts and state the problem clearly</span></label></li>
+    <li><label class="option"><input type="radio" name="q7" value="d"><span class="option-label">d. Start solving without analyzing</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">8.</span>Step 2 of the R.E.D. Model is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q8" value="a"><span class="option-label">a. Stop and Think</span></label></li>
+    <li><label class="option"><input type="radio" name="q8" value="b"><span class="option-label">b. Recognize Assumptions</span></label></li>
+    <li><label class="option"><input type="radio" name="q8" value="c"><span class="option-label">c. Evaluate Information</span></label></li>
+    <li><label class="option"><input type="radio" name="q8" value="d"><span class="option-label">d. Plan of Action</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">9.</span>Recognizing Assumptions involves separating ______ from fiction.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q9" value="a"><span class="option-label">a. Opinions</span></label></li>
+    <li><label class="option"><input type="radio" name="q9" value="b"><span class="option-label">b. Beliefs</span></label></li>
+    <li><label class="option"><input type="radio" name="q9" value="c"><span class="option-label">c. Facts</span></label></li>
+    <li><label class="option"><input type="radio" name="q9" value="d"><span class="option-label">d. Memory</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">10.</span>Questioning assumptions means evaluating whether what we assume to be true is actually true.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q10" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q10" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">11.</span>Step 3 of the R.E.D. Model is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q11" value="a"><span class="option-label">a. Stop and Think</span></label></li>
+    <li><label class="option"><input type="radio" name="q11" value="b"><span class="option-label">b. Recognize Assumptions</span></label></li>
+    <li><label class="option"><input type="radio" name="q11" value="c"><span class="option-label">c. Evaluate Information</span></label></li>
+    <li><label class="option"><input type="radio" name="q11" value="d"><span class="option-label">d. Drawing Conclusions</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">12.</span>Evaluating Information requires:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q12" value="a"><span class="option-label">a. Being emotional and biased</span></label></li>
+    <li><label class="option"><input type="radio" name="q12" value="b"><span class="option-label">b. Remaining objective and unemotional</span></label></li>
+    <li><label class="option"><input type="radio" name="q12" value="c"><span class="option-label">c. Trusting only feelings</span></label></li>
+    <li><label class="option"><input type="radio" name="q12" value="d"><span class="option-label">d. Making decisions before research</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">13.</span>Confirmation bias is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q13" value="a"><span class="option-label">a. Seeking opposing views</span></label></li>
+    <li><label class="option"><input type="radio" name="q13" value="b"><span class="option-label">b. Preferring information that confirms our beliefs</span></label></li>
+    <li><label class="option"><input type="radio" name="q13" value="c"><span class="option-label">c. Random selection of facts</span></label></li>
+    <li><label class="option"><input type="radio" name="q13" value="d"><span class="option-label">d. Ignoring all information</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">14.</span>Step 4 of the R.E.D. Model is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q14" value="a"><span class="option-label">a. Stop and Think</span></label></li>
+    <li><label class="option"><input type="radio" name="q14" value="b"><span class="option-label">b. Plan of Action</span></label></li>
+    <li><label class="option"><input type="radio" name="q14" value="c"><span class="option-label">c. Drawing Conclusions / Making Decisions</span></label></li>
+    <li><label class="option"><input type="radio" name="q14" value="d"><span class="option-label">d. Recognize Assumptions</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">15.</span>When drawing conclusions, decisions should be based on:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q15" value="a"><span class="option-label">a. Fiction</span></label></li>
+    <li><label class="option"><input type="radio" name="q15" value="b"><span class="option-label">b. Facts, not fiction</span></label></li>
+    <li><label class="option"><input type="radio" name="q15" value="c"><span class="option-label">c. Random guesses</span></label></li>
+    <li><label class="option"><input type="radio" name="q15" value="d"><span class="option-label">d. Other people's opinions only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">16.</span>Our conclusions or decisions can either strengthen our behavior or lead us to act differently.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q16" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q16" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">17.</span>Step 5 of the R.E.D. Model is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q17" value="a"><span class="option-label">a. Stop and Think</span></label></li>
+    <li><label class="option"><input type="radio" name="q17" value="b"><span class="option-label">b. Plan of Action</span></label></li>
+    <li><label class="option"><input type="radio" name="q17" value="c"><span class="option-label">c. Recognize Assumptions</span></label></li>
+    <li><label class="option"><input type="radio" name="q17" value="d"><span class="option-label">d. Evaluate Information</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">18.</span>Planning the next step (Step 5) can be done by all the following EXCEPT:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q18" value="a"><span class="option-label">a. Considering information that may change personal beliefs</span></label></li>
+    <li><label class="option"><input type="radio" name="q18" value="b"><span class="option-label">b. Sharing information with others</span></label></li>
+    <li><label class="option"><input type="radio" name="q18" value="c"><span class="option-label">c. Solving problems</span></label></li>
+    <li><label class="option"><input type="radio" name="q18" value="d"><span class="option-label">d. Ignoring all the analysis you've done</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">19.</span>Critical thinking often involves a vocabulary that includes the C.A.R.L. terms.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q19" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q19" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">20.</span>Bloom's Taxonomy is a model developed by:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q20" value="a"><span class="option-label">a. Albert Einstein</span></label></li>
+    <li><label class="option"><input type="radio" name="q20" value="b"><span class="option-label">b. Benjamin Bloom</span></label></li>
+    <li><label class="option"><input type="radio" name="q20" value="c"><span class="option-label">c. Steve Jobs</span></label></li>
+    <li><label class="option"><input type="radio" name="q20" value="d"><span class="option-label">d. Bill Gates</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">21.</span>Bloom developed a ______ thinking-skills model that became the backbone of the critical-thinking process.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q21" value="a"><span class="option-label">a. Three-level</span></label></li>
+    <li><label class="option"><input type="radio" name="q21" value="b"><span class="option-label">b. Four-level</span></label></li>
+    <li><label class="option"><input type="radio" name="q21" value="c"><span class="option-label">c. Five-level</span></label></li>
+    <li><label class="option"><input type="radio" name="q21" value="d"><span class="option-label">d. Six-level</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">22.</span>Bloom's six levels of thinking skills are divided into:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q22" value="a"><span class="option-label">a. One category</span></label></li>
+    <li><label class="option"><input type="radio" name="q22" value="b"><span class="option-label">b. Two categories: lower-order and higher-order skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q22" value="c"><span class="option-label">c. Three categories</span></label></li>
+    <li><label class="option"><input type="radio" name="q22" value="d"><span class="option-label">d. Five categories</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">23.</span>Higher-order thinking skills are also called critical thinking skills.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q23" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q23" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">24.</span>Problem solving requires the use of ______ skills.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q24" value="a"><span class="option-label">a. Memorization</span></label></li>
+    <li><label class="option"><input type="radio" name="q24" value="b"><span class="option-label">b. Critical thinking</span></label></li>
+    <li><label class="option"><input type="radio" name="q24" value="c"><span class="option-label">c. Avoidance</span></label></li>
+    <li><label class="option"><input type="radio" name="q24" value="d"><span class="option-label">d. Cheating</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">25.</span>The difference between problem solving and the critical thinking process is that problem solving:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q25" value="a"><span class="option-label">a. Doesn't require thinking</span></label></li>
+    <li><label class="option"><input type="radio" name="q25" value="b"><span class="option-label">b. Should present a solution to the problem</span></label></li>
+    <li><label class="option"><input type="radio" name="q25" value="c"><span class="option-label">c. Avoids decisions</span></label></li>
+    <li><label class="option"><input type="radio" name="q25" value="d"><span class="option-label">d. Is faster but less accurate</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">26.</span>Problem solving involves a series of steps and the R.E.D. Model provides a clear path to a well-thought-out solution.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q26" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q26" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">27.</span>Which of the following is the FIRST step in the problem-solving process discussed in the slides?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q27" value="a"><span class="option-label">a. Brainstorming</span></label></li>
+    <li><label class="option"><input type="radio" name="q27" value="b"><span class="option-label">b. Reflecting</span></label></li>
+    <li><label class="option"><input type="radio" name="q27" value="c"><span class="option-label">c. Choosing</span></label></li>
+    <li><label class="option"><input type="radio" name="q27" value="d"><span class="option-label">d. Implementing</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">28.</span>Reflecting in problem solving involves asking:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q28" value="a"><span class="option-label">a. What time is it?</span></label></li>
+    <li><label class="option"><input type="radio" name="q28" value="b"><span class="option-label">b. Have you actually analyzed the problem?</span></label></li>
+    <li><label class="option"><input type="radio" name="q28" value="c"><span class="option-label">c. Who is to blame?</span></label></li>
+    <li><label class="option"><input type="radio" name="q28" value="d"><span class="option-label">d. How fast can I finish?</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">29.</span>Brainstorming in problem solving aims to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q29" value="a"><span class="option-label">a. Pick the first idea quickly</span></label></li>
+    <li><label class="option"><input type="radio" name="q29" value="b"><span class="option-label">b. Come up with as many ideas as possible to solve the problem, with no evaluation needed and as much creativity as possible</span></label></li>
+    <li><label class="option"><input type="radio" name="q29" value="c"><span class="option-label">c. Eliminate ideas</span></label></li>
+    <li><label class="option"><input type="radio" name="q29" value="d"><span class="option-label">d. Avoid creativity</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">30.</span>During brainstorming, you should evaluate each idea immediately.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q30" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q30" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">31.</span>Choosing in problem solving means:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q31" value="a"><span class="option-label">a. Picking randomly</span></label></li>
+    <li><label class="option"><input type="radio" name="q31" value="b"><span class="option-label">b. Choosing the best option, making a plan, and evaluating why you consider it best</span></label></li>
+    <li><label class="option"><input type="radio" name="q31" value="c"><span class="option-label">c. Avoiding all decisions</span></label></li>
+    <li><label class="option"><input type="radio" name="q31" value="d"><span class="option-label">d. Picking the easiest option without thought</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">32.</span>Implementing means:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q32" value="a"><span class="option-label">a. Avoiding action</span></label></li>
+    <li><label class="option"><input type="radio" name="q32" value="b"><span class="option-label">b. Putting your plan into action</span></label></li>
+    <li><label class="option"><input type="radio" name="q32" value="c"><span class="option-label">c. Repeating brainstorming forever</span></label></li>
+    <li><label class="option"><input type="radio" name="q32" value="d"><span class="option-label">d. Stopping the process</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">33.</span>If your implemented solution does not work, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q33" value="a"><span class="option-label">a. Give up entirely</span></label></li>
+    <li><label class="option"><input type="radio" name="q33" value="b"><span class="option-label">b. Go back to evaluation and brainstorming, choose another solution, and implement it</span></label></li>
+    <li><label class="option"><input type="radio" name="q33" value="c"><span class="option-label">c. Ignore the problem</span></label></li>
+    <li><label class="option"><input type="radio" name="q33" value="d"><span class="option-label">d. Blame others</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">34.</span>Evaluating in problem solving means:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q34" value="a"><span class="option-label">a. Skipping all checks</span></label></li>
+    <li><label class="option"><input type="radio" name="q34" value="b"><span class="option-label">b. Asking yourself if you are moving in the correct direction and making adjustments accordingly; making a final judgment when the action plan is completed</span></label></li>
+    <li><label class="option"><input type="radio" name="q34" value="c"><span class="option-label">c. Only listening to others</span></label></li>
+    <li><label class="option"><input type="radio" name="q34" value="d"><span class="option-label">d. Making no judgments</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">35.</span>A problem-solving trap occurs when we:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q35" value="a"><span class="option-label">a. Try new approaches</span></label></li>
+    <li><label class="option"><input type="radio" name="q35" value="b"><span class="option-label">b. Are stuck in a routine, trapped by assumptions, or look at a problem from the same point of view</span></label></li>
+    <li><label class="option"><input type="radio" name="q35" value="c"><span class="option-label">c. Brainstorm freely</span></label></li>
+    <li><label class="option"><input type="radio" name="q35" value="d"><span class="option-label">d. Use creative thinking</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">36.</span>If your quiz grades are low and you simply respond "I will study harder" using the same study method that didn't work, this is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q36" value="a"><span class="option-label">a. Critical thinking</span></label></li>
+    <li><label class="option"><input type="radio" name="q36" value="b"><span class="option-label">b. A problem-solving trap</span></label></li>
+    <li><label class="option"><input type="radio" name="q36" value="c"><span class="option-label">c. Brainstorming</span></label></li>
+    <li><label class="option"><input type="radio" name="q36" value="d"><span class="option-label">d. Adapting skills</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">37.</span>To escape a problem-solving trap, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q37" value="a"><span class="option-label">a. Repeat the same approach</span></label></li>
+    <li><label class="option"><input type="radio" name="q37" value="b"><span class="option-label">b. Try to look at the problem differently and find new alternatives</span></label></li>
+    <li><label class="option"><input type="radio" name="q37" value="c"><span class="option-label">c. Avoid the problem</span></label></li>
+    <li><label class="option"><input type="radio" name="q37" value="d"><span class="option-label">d. Blame the question</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">38.</span>"You have to do it differently if you want different results" is a key idea in:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q38" value="a"><span class="option-label">a. Memorization</span></label></li>
+    <li><label class="option"><input type="radio" name="q38" value="b"><span class="option-label">b. Creative thinking and problem solving</span></label></li>
+    <li><label class="option"><input type="radio" name="q38" value="c"><span class="option-label">c. Lecture attendance</span></label></li>
+    <li><label class="option"><input type="radio" name="q38" value="d"><span class="option-label">d. Note copying</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">39.</span>By creatively dealing with a problem, you will be more aware of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q39" value="a"><span class="option-label">a. Just one solution</span></label></li>
+    <li><label class="option"><input type="radio" name="q39" value="b"><span class="option-label">b. A greater number of possibilities for solving the problem</span></label></li>
+    <li><label class="option"><input type="radio" name="q39" value="c"><span class="option-label">c. How to give up</span></label></li>
+    <li><label class="option"><input type="radio" name="q39" value="d"><span class="option-label">d. Other people's solutions only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">40.</span>Creative thinking helps you to expand your thinking and develop new patterns of problem solving.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q40" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q40" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">41.</span>Which of the following is NOT one of the four choices when adapting old skills to new situations?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q41" value="a"><span class="option-label">a. Quit or remove yourself from the situation</span></label></li>
+    <li><label class="option"><input type="radio" name="q41" value="b"><span class="option-label">b. Stay in the new situation without adjusting your skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q41" value="c"><span class="option-label">c. Modify your skills to get by</span></label></li>
+    <li><label class="option"><input type="radio" name="q41" value="d"><span class="option-label">d. Cheat to bypass the situation</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">42.</span>Dropping a class because the instructor asks for things you haven't done before is an example of which choice?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q42" value="a"><span class="option-label">a. Quit or remove yourself from the situation</span></label></li>
+    <li><label class="option"><input type="radio" name="q42" value="b"><span class="option-label">b. Stay without adjusting</span></label></li>
+    <li><label class="option"><input type="radio" name="q42" value="c"><span class="option-label">c. Modify skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q42" value="d"><span class="option-label">d. Change and adapt skills</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">43.</span>Refusing to improve your skills and being unhappy in the new situation is an example of which choice?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q43" value="a"><span class="option-label">a. Quit</span></label></li>
+    <li><label class="option"><input type="radio" name="q43" value="b"><span class="option-label">b. Stay in the new situation without adjusting your skills and suffer</span></label></li>
+    <li><label class="option"><input type="radio" name="q43" value="c"><span class="option-label">c. Modify skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q43" value="d"><span class="option-label">d. Change and adapt skills</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">44.</span>Making a few small adjustments to pass a class you don't enjoy is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q44" value="a"><span class="option-label">a. Quitting</span></label></li>
+    <li><label class="option"><input type="radio" name="q44" value="b"><span class="option-label">b. Staying without adjusting</span></label></li>
+    <li><label class="option"><input type="radio" name="q44" value="c"><span class="option-label">c. Modifying your skills to get by</span></label></li>
+    <li><label class="option"><input type="radio" name="q44" value="d"><span class="option-label">d. Fully adapting</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">45.</span>Facing a challenge directly, learning from mistakes, and improving your skills represents:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q45" value="a"><span class="option-label">a. Quitting</span></label></li>
+    <li><label class="option"><input type="radio" name="q45" value="b"><span class="option-label">b. Staying without adjusting</span></label></li>
+    <li><label class="option"><input type="radio" name="q45" value="c"><span class="option-label">c. Modifying skills only</span></label></li>
+    <li><label class="option"><input type="radio" name="q45" value="d"><span class="option-label">d. Changing and adapting old skills to better fit new demands</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">46.</span>Each of the four choices for adapting old skills requires critical thinking.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q46" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q46" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">47.</span>In Step 5 (Plan of Action), problem solving applies a series of steps to find a solution.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q47" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q47" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">48.</span>Which is NOT a benefit of using the R.E.D. Model?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q48" value="a"><span class="option-label">a. Helps you minimize or solve problems</span></label></li>
+    <li><label class="option"><input type="radio" name="q48" value="b"><span class="option-label">b. Ensures you are using critical thinking</span></label></li>
+    <li><label class="option"><input type="radio" name="q48" value="c"><span class="option-label">c. Provides a clear path to a well-thought-out solution</span></label></li>
+    <li><label class="option"><input type="radio" name="q48" value="d"><span class="option-label">d. Eliminates the need to think at all</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">49.</span>In the R.E.D. Model, the 'R' stands for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q49" value="a"><span class="option-label">a. Read</span></label></li>
+    <li><label class="option"><input type="radio" name="q49" value="b"><span class="option-label">b. Recognize Assumptions</span></label></li>
+    <li><label class="option"><input type="radio" name="q49" value="c"><span class="option-label">c. Repeat</span></label></li>
+    <li><label class="option"><input type="radio" name="q49" value="d"><span class="option-label">d. React</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">50.</span>In the R.E.D. Model, the 'E' stands for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q50" value="a"><span class="option-label">a. End</span></label></li>
+    <li><label class="option"><input type="radio" name="q50" value="b"><span class="option-label">b. Evaluate Information</span></label></li>
+    <li><label class="option"><input type="radio" name="q50" value="c"><span class="option-label">c. Express</span></label></li>
+    <li><label class="option"><input type="radio" name="q50" value="d"><span class="option-label">d. Erase</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">51.</span>In the R.E.D. Model, the 'D' stands for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q51" value="a"><span class="option-label">a. Decide</span></label></li>
+    <li><label class="option"><input type="radio" name="q51" value="b"><span class="option-label">b. Drawing Conclusions</span></label></li>
+    <li><label class="option"><input type="radio" name="q51" value="c"><span class="option-label">c. Doubt</span></label></li>
+    <li><label class="option"><input type="radio" name="q51" value="d"><span class="option-label">d. Discard</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">52.</span>Critical thinking is also a SYSTEMATIC thought process — meaning it follows an organized method.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q52" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q52" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">53.</span>Adapting old skills to new situations is part of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q53" value="a"><span class="option-label">a. Cheating</span></label></li>
+    <li><label class="option"><input type="radio" name="q53" value="b"><span class="option-label">b. Critical thinking and problem solving</span></label></li>
+    <li><label class="option"><input type="radio" name="q53" value="c"><span class="option-label">c. Memorization</span></label></li>
+    <li><label class="option"><input type="radio" name="q53" value="d"><span class="option-label">d. Avoidance</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">54.</span>Which is the LEAST productive of the four adaptation choices?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q54" value="a"><span class="option-label">a. Modify your skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q54" value="b"><span class="option-label">b. Change and adapt your old skills</span></label></li>
+    <li><label class="option"><input type="radio" name="q54" value="c"><span class="option-label">c. Stay in the situation without adjusting and suffer</span></label></li>
+    <li><label class="option"><input type="radio" name="q54" value="d"><span class="option-label">d. Find a creative new approach</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">55.</span>Critical thinking helps in making rational decisions based on:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q55" value="a"><span class="option-label">a. Facts</span></label></li>
+    <li><label class="option"><input type="radio" name="q55" value="b"><span class="option-label">b. Rumors</span></label></li>
+    <li><label class="option"><input type="radio" name="q55" value="c"><span class="option-label">c. Fiction</span></label></li>
+    <li><label class="option"><input type="radio" name="q55" value="d"><span class="option-label">d. Random guesses</span></label></li>
+  </ul>
+</div>
+
+<div class="section-header"><h2>Chapter 12 — Test Preparation and Test Taking</h2><div class="section-meta">Meeting 3 · 55 questions</div></div>
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">56.</span>Test preparation is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q56" value="a"><span class="option-label">a. Cheating during the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q56" value="b"><span class="option-label">b. How to organize and prioritize your efforts from the beginning of the material so you prepare long before the actual exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q56" value="c"><span class="option-label">c. Studying only the night before</span></label></li>
+    <li><label class="option"><input type="radio" name="q56" value="d"><span class="option-label">d. Skipping classes</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">57.</span>Test performance (test taking) refers to the many factors that influence your success in a testing situation.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q57" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q57" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">58.</span>Which of the following is NOT one of the questions you should ask yourself when reviewing test-preparation skills?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q58" value="a"><span class="option-label">a. Preparation: How have you prepared for exams?</span></label></li>
+    <li><label class="option"><input type="radio" name="q58" value="b"><span class="option-label">b. Timing: When did you start preparing for a test?</span></label></li>
+    <li><label class="option"><input type="radio" name="q58" value="c"><span class="option-label">c. Good results: What test-prep strategies worked well in the past?</span></label></li>
+    <li><label class="option"><input type="radio" name="q58" value="d"><span class="option-label">d. Punishment: What penalty will you accept for cheating?</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">59.</span>'Best practices' refers to strategies you believe will continue to work for you in University based on past successes.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q59" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q59" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">60.</span>'Questionable practices' refers to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q60" value="a"><span class="option-label">a. Strategies that always work</span></label></li>
+    <li><label class="option"><input type="radio" name="q60" value="b"><span class="option-label">b. Strategies that, based on past challenges, you should stop using</span></label></li>
+    <li><label class="option"><input type="radio" name="q60" value="c"><span class="option-label">c. New strategies you've never tried</span></label></li>
+    <li><label class="option"><input type="radio" name="q60" value="d"><span class="option-label">d. Cheating methods</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">61.</span>Anxiety is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q61" value="a"><span class="option-label">a. A feeling of joy</span></label></li>
+    <li><label class="option"><input type="radio" name="q61" value="b"><span class="option-label">b. A feeling of unease or fear about an event</span></label></li>
+    <li><label class="option"><input type="radio" name="q61" value="c"><span class="option-label">c. Confidence</span></label></li>
+    <li><label class="option"><input type="radio" name="q61" value="d"><span class="option-label">d. Boredom</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">62.</span>Anxiety can help you stay focused or make you feel overwhelmed.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q62" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q62" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">63.</span>Test anxiety occurs when feelings of unease or fear appear:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q63" value="a"><span class="option-label">a. Only the day after the test</span></label></li>
+    <li><label class="option"><input type="radio" name="q63" value="b"><span class="option-label">b. On the test day</span></label></li>
+    <li><label class="option"><input type="radio" name="q63" value="c"><span class="option-label">c. Only during summer vacation</span></label></li>
+    <li><label class="option"><input type="radio" name="q63" value="d"><span class="option-label">d. When attending lectures</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">64.</span>Which of the following is NOT one of the causes of test anxiety mentioned in the chapter?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q64" value="a"><span class="option-label">a. Fear of the consequences of the test performance</span></label></li>
+    <li><label class="option"><input type="radio" name="q64" value="b"><span class="option-label">b. Feelings of inadequacy</span></label></li>
+    <li><label class="option"><input type="radio" name="q64" value="c"><span class="option-label">c. Lack of preparation</span></label></li>
+    <li><label class="option"><input type="radio" name="q64" value="d"><span class="option-label">d. Liking the subject too much</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">65.</span>Suggested response to fear of consequences is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q65" value="a"><span class="option-label">a. Overthink the exam constantly</span></label></li>
+    <li><label class="option"><input type="radio" name="q65" value="b"><span class="option-label">b. Don't overthink — one test rarely defines your future; take a breath, get a new perspective, and see failure as a chance to grow</span></label></li>
+    <li><label class="option"><input type="radio" name="q65" value="c"><span class="option-label">c. Skip the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q65" value="d"><span class="option-label">d. Lie about your grades</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">66.</span>Suggested response to feelings of inadequacy is to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q66" value="a"><span class="option-label">a. List your weaknesses repeatedly</span></label></li>
+    <li><label class="option"><input type="radio" name="q66" value="b"><span class="option-label">b. Tell yourself what you would tell a friend feeling the same way — list your strengths, stay positive, and avoid negative self-talk</span></label></li>
+    <li><label class="option"><input type="radio" name="q66" value="c"><span class="option-label">c. Give up</span></label></li>
+    <li><label class="option"><input type="radio" name="q66" value="d"><span class="option-label">d. Ask others to take the test</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">67.</span>Suggested response to lack of preparation is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q67" value="a"><span class="option-label">a. Cheat</span></label></li>
+    <li><label class="option"><input type="radio" name="q67" value="b"><span class="option-label">b. Make your exam a priority — studying early lowers anxiety and builds confidence</span></label></li>
+    <li><label class="option"><input type="radio" name="q67" value="c"><span class="option-label">c. Skip the test</span></label></li>
+    <li><label class="option"><input type="radio" name="q67" value="d"><span class="option-label">d. Pretend you studied</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">68.</span>Studying early lowers anxiety and builds confidence.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q68" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q68" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">69.</span>In Study Skills for Test Preparation, Critical Thinking is used by applying the ______ model to analyze challenges and avoid assumptions.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q69" value="a"><span class="option-label">a. S.W.O.T.</span></label></li>
+    <li><label class="option"><input type="radio" name="q69" value="b"><span class="option-label">b. R.E.D.</span></label></li>
+    <li><label class="option"><input type="radio" name="q69" value="c"><span class="option-label">c. S.M.A.R.T.</span></label></li>
+    <li><label class="option"><input type="radio" name="q69" value="d"><span class="option-label">d. P.O.W.E.R.</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">70.</span>Problem solving for test prep using R.E.D. includes all the following EXCEPT:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q70" value="a"><span class="option-label">a. Creating a study plan</span></label></li>
+    <li><label class="option"><input type="radio" name="q70" value="b"><span class="option-label">b. Joining a study group</span></label></li>
+    <li><label class="option"><input type="radio" name="q70" value="c"><span class="option-label">c. Summarizing notes daily</span></label></li>
+    <li><label class="option"><input type="radio" name="q70" value="d"><span class="option-label">d. Avoiding all classes</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">71.</span>Motivators in test preparation refer to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q71" value="a"><span class="option-label">a. Negative thoughts</span></label></li>
+    <li><label class="option"><input type="radio" name="q71" value="b"><span class="option-label">b. Finding a motivating factor to overcome test-related challenges</span></label></li>
+    <li><label class="option"><input type="radio" name="q71" value="c"><span class="option-label">c. Asking others to motivate you only</span></label></li>
+    <li><label class="option"><input type="radio" name="q71" value="d"><span class="option-label">d. Avoiding the test</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">72.</span>Which is an example of POSITIVE attitude toward a difficult subject?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q72" value="a"><span class="option-label">a. I have never done well; nothing will change</span></label></li>
+    <li><label class="option"><input type="radio" name="q72" value="b"><span class="option-label">b. If I use the campus resources, I will do better than I have ever done before</span></label></li>
+    <li><label class="option"><input type="radio" name="q72" value="c"><span class="option-label">c. There is no point in trying</span></label></li>
+    <li><label class="option"><input type="radio" name="q72" value="d"><span class="option-label">d. I'll just hope for the best and do nothing</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">73.</span>Which is an example of NEGATIVE attitude toward a difficult subject?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q73" value="a"><span class="option-label">a. I'll use available resources to improve</span></label></li>
+    <li><label class="option"><input type="radio" name="q73" value="b"><span class="option-label">b. I'll join a study group</span></label></li>
+    <li><label class="option"><input type="radio" name="q73" value="c"><span class="option-label">c. I have never done well on math exams; there is no reason to expect that will change</span></label></li>
+    <li><label class="option"><input type="radio" name="q73" value="d"><span class="option-label">d. I will create a study plan</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">74.</span>Reviewing your notes daily helps create a study guide and prepare for exams.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q74" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q74" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">75.</span>The reading techniques recommended for understanding and remembering reading assignments include:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q75" value="a"><span class="option-label">a. Skim, copy, paste</span></label></li>
+    <li><label class="option"><input type="radio" name="q75" value="b"><span class="option-label">b. Survey, question, read, recite, record, review</span></label></li>
+    <li><label class="option"><input type="radio" name="q75" value="c"><span class="option-label">c. Memorize, forget, repeat</span></label></li>
+    <li><label class="option"><input type="radio" name="q75" value="d"><span class="option-label">d. Open, close, ignore</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">76.</span>Knowing your learning style helps you create a study environment that works for you.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q76" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q76" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">77.</span>Which of the following is NOT one of the three steps to improve memory mentioned in the slides?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q77" value="a"><span class="option-label">a. Notice the material</span></label></li>
+    <li><label class="option"><input type="radio" name="q77" value="b"><span class="option-label">b. Store the material</span></label></li>
+    <li><label class="option"><input type="radio" name="q77" value="c"><span class="option-label">c. Reclaim the material</span></label></li>
+    <li><label class="option"><input type="radio" name="q77" value="d"><span class="option-label">d. Delete the material</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">78.</span>Which of the following improves memory according to the chapter?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q78" value="a"><span class="option-label">a. Cramming the night before only</span></label></li>
+    <li><label class="option"><input type="radio" name="q78" value="b"><span class="option-label">b. Using organizational charts to make connections</span></label></li>
+    <li><label class="option"><input type="radio" name="q78" value="c"><span class="option-label">c. Avoiding all study sessions</span></label></li>
+    <li><label class="option"><input type="radio" name="q78" value="d"><span class="option-label">d. Skipping practice</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">79.</span>Setting regular study intervals (avoiding cramming) is recommended.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q79" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q79" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">80.</span>Emergency studying is described as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q80" value="a"><span class="option-label">a. The ideal way to study</span></label></li>
+    <li><label class="option"><input type="radio" name="q80" value="b"><span class="option-label">b. Last-minute studying when the exam is tomorrow and you are not ready — not a desirable situation but you should know how to get the most from it</span></label></li>
+    <li><label class="option"><input type="radio" name="q80" value="c"><span class="option-label">c. Studying for fun</span></label></li>
+    <li><label class="option"><input type="radio" name="q80" value="d"><span class="option-label">d. A required course requirement</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">81.</span>Which is the FIRST step recommended for efficient test performance?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q81" value="a"><span class="option-label">a. Skip every question</span></label></li>
+    <li><label class="option"><input type="radio" name="q81" value="b"><span class="option-label">b. Review the entire exam to set a pace for yourself</span></label></li>
+    <li><label class="option"><input type="radio" name="q81" value="c"><span class="option-label">c. Start with the hardest question</span></label></li>
+    <li><label class="option"><input type="radio" name="q81" value="d"><span class="option-label">d. Submit blank</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">82.</span>Which strategy is recommended for the order of answering questions on an exam?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q82" value="a"><span class="option-label">a. Always start with the hardest</span></label></li>
+    <li><label class="option"><input type="radio" name="q82" value="b"><span class="option-label">b. Answer the questions you know first, starting with the ones you're most comfortable with (e.g., matching) before the harder ones</span></label></li>
+    <li><label class="option"><input type="radio" name="q82" value="c"><span class="option-label">c. Answer in random order only</span></label></li>
+    <li><label class="option"><input type="radio" name="q82" value="d"><span class="option-label">d. Always start with the last question</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">83.</span>Trigger words are also called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q83" value="a"><span class="option-label">a. Random words</span></label></li>
+    <li><label class="option"><input type="radio" name="q83" value="b"><span class="option-label">b. Key or important words that can be underlined, circled, and/or boxed</span></label></li>
+    <li><label class="option"><input type="radio" name="q83" value="c"><span class="option-label">c. Filler words</span></label></li>
+    <li><label class="option"><input type="radio" name="q83" value="d"><span class="option-label">d. Question titles</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">84.</span>To remove yourself from distractions during an exam, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q84" value="a"><span class="option-label">a. Sit next to the door and noisy students</span></label></li>
+    <li><label class="option"><input type="radio" name="q84" value="b"><span class="option-label">b. Sit away from distractions like windows, noisy students, or doors</span></label></li>
+    <li><label class="option"><input type="radio" name="q84" value="c"><span class="option-label">c. Bring more distractions</span></label></li>
+    <li><label class="option"><input type="radio" name="q84" value="d"><span class="option-label">d. Sit anywhere randomly</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">85.</span>In any type of test, you need to read all instructions carefully and should not start until you know what you are expected to do.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q85" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q85" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">86.</span>Academic integrity means:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q86" value="a"><span class="option-label">a. Copying from others</span></label></li>
+    <li><label class="option"><input type="radio" name="q86" value="b"><span class="option-label">b. Doing and submitting your own work without any unauthorized assistance</span></label></li>
+    <li><label class="option"><input type="radio" name="q86" value="c"><span class="option-label">c. Using cheat sheets</span></label></li>
+    <li><label class="option"><input type="radio" name="q86" value="d"><span class="option-label">d. Skipping the exam</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">87.</span>Any violation of academic integrity on an exam is broadly classified as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q87" value="a"><span class="option-label">a. A small mistake</span></label></li>
+    <li><label class="option"><input type="radio" name="q87" value="b"><span class="option-label">b. Cheating, which will be punished according to the school's specific guidelines</span></label></li>
+    <li><label class="option"><input type="radio" name="q87" value="c"><span class="option-label">c. Acceptable behavior</span></label></li>
+    <li><label class="option"><input type="radio" name="q87" value="d"><span class="option-label">d. Helpful collaboration</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">88.</span>Which of the following is NOT an example of a violation of academic integrity during exams?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q88" value="a"><span class="option-label">a. Copying from a classmate</span></label></li>
+    <li><label class="option"><input type="radio" name="q88" value="b"><span class="option-label">b. Using cheat sheets</span></label></li>
+    <li><label class="option"><input type="radio" name="q88" value="c"><span class="option-label">c. Reading the exam instructions carefully</span></label></li>
+    <li><label class="option"><input type="radio" name="q88" value="d"><span class="option-label">d. Receiving or giving assistance to another student</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">89.</span>Accessing a cell phone during an exam is a violation of academic integrity.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q89" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q89" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">90.</span>Using wireless earbuds or Bluetooth earphones during an exam is a violation of academic integrity.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q90" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q90" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">91.</span>Removing the exam from the testing center is a violation of academic integrity.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q91" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q91" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">92.</span>After completing the test, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q92" value="a"><span class="option-label">a. Forget about it immediately</span></label></li>
+    <li><label class="option"><input type="radio" name="q92" value="b"><span class="option-label">b. Conduct a Post Exam Review</span></label></li>
+    <li><label class="option"><input type="radio" name="q92" value="c"><span class="option-label">c. Throw away your notes</span></label></li>
+    <li><label class="option"><input type="radio" name="q92" value="d"><span class="option-label">d. Avoid all future exams</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">93.</span>In the Post Exam Review, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q93" value="a"><span class="option-label">a. Wait six months and then review</span></label></li>
+    <li><label class="option"><input type="radio" name="q93" value="b"><span class="option-label">b. Review the material immediately after the test while it's fresh</span></label></li>
+    <li><label class="option"><input type="radio" name="q93" value="c"><span class="option-label">c. Review only after the next semester</span></label></li>
+    <li><label class="option"><input type="radio" name="q93" value="d"><span class="option-label">d. Never review at all</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">94.</span>Why is post-exam review useful?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q94" value="a"><span class="option-label">a. The material is gone forever after the test</span></label></li>
+    <li><label class="option"><input type="radio" name="q94" value="b"><span class="option-label">b. Be aware that the material may appear in future exams or courses</span></label></li>
+    <li><label class="option"><input type="radio" name="q94" value="c"><span class="option-label">c. It helps you forget faster</span></label></li>
+    <li><label class="option"><input type="radio" name="q94" value="d"><span class="option-label">d. It is required by law</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">95.</span>During Post Exam Review, you should understand the concepts fully, especially if you:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q95" value="a"><span class="option-label">a. Got everything right</span></label></li>
+    <li><label class="option"><input type="radio" name="q95" value="b"><span class="option-label">b. Made mistakes</span></label></li>
+    <li><label class="option"><input type="radio" name="q95" value="c"><span class="option-label">c. Skipped the test</span></label></li>
+    <li><label class="option"><input type="radio" name="q95" value="d"><span class="option-label">d. Didn't study</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">96.</span>During Post Exam Review you should identify your:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q96" value="a"><span class="option-label">a. Friends and enemies</span></label></li>
+    <li><label class="option"><input type="radio" name="q96" value="b"><span class="option-label">b. Strengths and weaknesses</span></label></li>
+    <li><label class="option"><input type="radio" name="q96" value="c"><span class="option-label">c. Lunch options</span></label></li>
+    <li><label class="option"><input type="radio" name="q96" value="d"><span class="option-label">d. Favorite teachers</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">97.</span>Setting a goal for the next exam is part of the Post Exam Review.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q97" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q97" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">98.</span>Critical Thinking and Problem Solving are study skills that link directly to test preparation.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q98" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q98" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">99.</span>Which is NOT a recommended test preparation strategy?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q99" value="a"><span class="option-label">a. Reviewing notes daily</span></label></li>
+    <li><label class="option"><input type="radio" name="q99" value="b"><span class="option-label">b. Joining a study group</span></label></li>
+    <li><label class="option"><input type="radio" name="q99" value="c"><span class="option-label">c. Cramming everything the night before</span></label></li>
+    <li><label class="option"><input type="radio" name="q99" value="d"><span class="option-label">d. Setting regular study intervals</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">100.</span>Test taking strategy includes watching for trigger words because:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q100" value="a"><span class="option-label">a. They are pretty</span></label></li>
+    <li><label class="option"><input type="radio" name="q100" value="b"><span class="option-label">b. Failing to see them could cause you to get an item wrong</span></label></li>
+    <li><label class="option"><input type="radio" name="q100" value="c"><span class="option-label">c. They make the test longer</span></label></li>
+    <li><label class="option"><input type="radio" name="q100" value="d"><span class="option-label">d. They are decorative</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">101.</span>If you are in a large hall and distractions are unavoidable, you should:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q101" value="a"><span class="option-label">a. Stay where you are no matter what</span></label></li>
+    <li><label class="option"><input type="radio" name="q101" value="b"><span class="option-label">b. Ask your instructor for alternatives</span></label></li>
+    <li><label class="option"><input type="radio" name="q101" value="c"><span class="option-label">c. Leave the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q101" value="d"><span class="option-label">d. Sleep through it</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">102.</span>'Anxiety can help you stay focused' is a true statement when anxiety is at a manageable level.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q102" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q102" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">103.</span>Lack of preparation is a cause of test anxiety.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q103" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q103" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">104.</span>Knowing your learning preferences is helpful because:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q104" value="a"><span class="option-label">a. Everyone learns the same way</span></label></li>
+    <li><label class="option"><input type="radio" name="q104" value="b"><span class="option-label">b. Everyone learns differently — knowing your style helps you create a study environment that works for you</span></label></li>
+    <li><label class="option"><input type="radio" name="q104" value="c"><span class="option-label">c. It is required by school</span></label></li>
+    <li><label class="option"><input type="radio" name="q104" value="d"><span class="option-label">d. It changes the test difficulty</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">105.</span>Test taking strategy: review the entire exam quickly to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q105" value="a"><span class="option-label">a. Cheat</span></label></li>
+    <li><label class="option"><input type="radio" name="q105" value="b"><span class="option-label">b. Set a pace for yourself</span></label></li>
+    <li><label class="option"><input type="radio" name="q105" value="c"><span class="option-label">c. Memorize answers</span></label></li>
+    <li><label class="option"><input type="radio" name="q105" value="d"><span class="option-label">d. Skip the test</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">106.</span>Which is an example of a violation of academic integrity?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q106" value="a"><span class="option-label">a. Studying with a group before the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q106" value="b"><span class="option-label">b. Using any type of supplementary source during the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q106" value="c"><span class="option-label">c. Asking the teacher for clarification on instructions</span></label></li>
+    <li><label class="option"><input type="radio" name="q106" value="d"><span class="option-label">d. Reading the question carefully</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">107.</span>After failing on the test, the recommended approach is to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q107" value="a"><span class="option-label">a. Give up entirely</span></label></li>
+    <li><label class="option"><input type="radio" name="q107" value="b"><span class="option-label">b. Use Post Exam Review to understand mistakes and set a goal for the next exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q107" value="c"><span class="option-label">c. Blame the teacher only</span></label></li>
+    <li><label class="option"><input type="radio" name="q107" value="d"><span class="option-label">d. Skip future exams</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">108.</span>Test preparation should start:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q108" value="a"><span class="option-label">a. The morning of the exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q108" value="b"><span class="option-label">b. Long before the actual exam</span></label></li>
+    <li><label class="option"><input type="radio" name="q108" value="c"><span class="option-label">c. Never</span></label></li>
+    <li><label class="option"><input type="radio" name="q108" value="d"><span class="option-label">d. Only during the exam</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">109.</span>Which is a recommended attitude when reflecting on difficult tests?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q109" value="a"><span class="option-label">a. Use only negative language</span></label></li>
+    <li><label class="option"><input type="radio" name="q109" value="b"><span class="option-label">b. Use positive language to encourage progress</span></label></li>
+    <li><label class="option"><input type="radio" name="q109" value="c"><span class="option-label">c. Avoid all reflection</span></label></li>
+    <li><label class="option"><input type="radio" name="q109" value="d"><span class="option-label">d. Compare yourself negatively to others</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">110.</span>Notice, store, and reclaim are the three steps to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q110" value="a"><span class="option-label">a. Filing taxes</span></label></li>
+    <li><label class="option"><input type="radio" name="q110" value="b"><span class="option-label">b. Improving memory</span></label></li>
+    <li><label class="option"><input type="radio" name="q110" value="c"><span class="option-label">c. Cheating safely</span></label></li>
+    <li><label class="option"><input type="radio" name="q110" value="d"><span class="option-label">d. Skipping class</span></label></li>
+  </ul>
+</div>
+
+<div class="section-header"><h2>Chapter 4 — Application Software</h2><div class="section-meta">Meeting 4 · 50 questions</div></div>
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">111.</span>Software (or program) refers to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q111" value="a"><span class="option-label">a. Hardware components</span></label></li>
+    <li><label class="option"><input type="radio" name="q111" value="b"><span class="option-label">b. A set of instructions that tells a computer what to do</span></label></li>
+    <li><label class="option"><input type="radio" name="q111" value="c"><span class="option-label">c. A type of CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q111" value="d"><span class="option-label">d. A monitor</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">112.</span>The two basic types of software are:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q112" value="a"><span class="option-label">a. Hot and cold software</span></label></li>
+    <li><label class="option"><input type="radio" name="q112" value="b"><span class="option-label">b. Application software and system software</span></label></li>
+    <li><label class="option"><input type="radio" name="q112" value="c"><span class="option-label">c. Hard and soft software</span></label></li>
+    <li><label class="option"><input type="radio" name="q112" value="d"><span class="option-label">d. Online and offline software</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">113.</span>Application software is also known as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q113" value="a"><span class="option-label">a. Hardware software</span></label></li>
+    <li><label class="option"><input type="radio" name="q113" value="b"><span class="option-label">b. End user software</span></label></li>
+    <li><label class="option"><input type="radio" name="q113" value="c"><span class="option-label">c. Operating software</span></label></li>
+    <li><label class="option"><input type="radio" name="q113" value="d"><span class="option-label">d. Server software</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">114.</span>Application software is used to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q114" value="a"><span class="option-label">a. Run the hardware</span></label></li>
+    <li><label class="option"><input type="radio" name="q114" value="b"><span class="option-label">b. Do tasks at home, school, and work</span></label></li>
+    <li><label class="option"><input type="radio" name="q114" value="c"><span class="option-label">c. Cool the CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q114" value="d"><span class="option-label">d. Power the motherboard</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">115.</span>Proprietary (commercial) software is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q115" value="a"><span class="option-label">a. Free and open</span></label></li>
+    <li><label class="option"><input type="radio" name="q115" value="b"><span class="option-label">b. Created by companies for profit and then sold to you</span></label></li>
+    <li><label class="option"><input type="radio" name="q115" value="c"><span class="option-label">c. Always illegal</span></label></li>
+    <li><label class="option"><input type="radio" name="q115" value="d"><span class="option-label">d. The same as open source</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">116.</span>Open source software is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q116" value="a"><span class="option-label">a. Always sold for high prices</span></label></li>
+    <li><label class="option"><input type="radio" name="q116" value="b"><span class="option-label">b. Available free of charge and with few licensing and copyright restrictions</span></label></li>
+    <li><label class="option"><input type="radio" name="q116" value="c"><span class="option-label">c. The same as commercial software</span></label></li>
+    <li><label class="option"><input type="radio" name="q116" value="d"><span class="option-label">d. Always proprietary</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">117.</span>System software:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q117" value="a"><span class="option-label">a. Is used by end users to write essays</span></label></li>
+    <li><label class="option"><input type="radio" name="q117" value="b"><span class="option-label">b. Helps run the computer and coordinates instructions between application software and the computer's hardware devices</span></label></li>
+    <li><label class="option"><input type="radio" name="q117" value="c"><span class="option-label">c. Is the same as a printer driver only</span></label></li>
+    <li><label class="option"><input type="radio" name="q117" value="d"><span class="option-label">d. Is application software</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">118.</span>Which of the following is an example of OPEN SOURCE system software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q118" value="a"><span class="option-label">a. macOS</span></label></li>
+    <li><label class="option"><input type="radio" name="q118" value="b"><span class="option-label">b. Windows</span></label></li>
+    <li><label class="option"><input type="radio" name="q118" value="c"><span class="option-label">c. Linux</span></label></li>
+    <li><label class="option"><input type="radio" name="q118" value="d"><span class="option-label">d. Microsoft 365</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">119.</span>Which of the following is an example of OPEN SOURCE application software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q119" value="a"><span class="option-label">a. Microsoft 365</span></label></li>
+    <li><label class="option"><input type="radio" name="q119" value="b"><span class="option-label">b. Adobe Photoshop CC</span></label></li>
+    <li><label class="option"><input type="radio" name="q119" value="c"><span class="option-label">c. Gimp</span></label></li>
+    <li><label class="option"><input type="radio" name="q119" value="d"><span class="option-label">d. macOS</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">120.</span>LibreOffice is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q120" value="a"><span class="option-label">a. Commercial system software</span></label></li>
+    <li><label class="option"><input type="radio" name="q120" value="b"><span class="option-label">b. Open source application software</span></label></li>
+    <li><label class="option"><input type="radio" name="q120" value="c"><span class="option-label">c. A web browser</span></label></li>
+    <li><label class="option"><input type="radio" name="q120" value="d"><span class="option-label">d. A printer</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">121.</span>Which of the following is an example of COMMERCIAL application software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q121" value="a"><span class="option-label">a. Linux</span></label></li>
+    <li><label class="option"><input type="radio" name="q121" value="b"><span class="option-label">b. Gimp</span></label></li>
+    <li><label class="option"><input type="radio" name="q121" value="c"><span class="option-label">c. Microsoft 365 / Adobe Photoshop CC</span></label></li>
+    <li><label class="option"><input type="radio" name="q121" value="d"><span class="option-label">d. LibreOffice</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">122.</span>Software is available online by:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q122" value="a"><span class="option-label">a. Carrier pigeon delivery</span></label></li>
+    <li><label class="option"><input type="radio" name="q122" value="b"><span class="option-label">b. Either downloading to a computer or accessing directly from the web</span></label></li>
+    <li><label class="option"><input type="radio" name="q122" value="c"><span class="option-label">c. Postal mail only</span></label></li>
+    <li><label class="option"><input type="radio" name="q122" value="d"><span class="option-label">d. TV broadcast</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">123.</span>Software for mobile devices is sold electronically through:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q123" value="a"><span class="option-label">a. Online sites for each operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q123" value="b"><span class="option-label">b. Physical bookstores only</span></label></li>
+    <li><label class="option"><input type="radio" name="q123" value="c"><span class="option-label">c. Phone calls</span></label></li>
+    <li><label class="option"><input type="radio" name="q123" value="d"><span class="option-label">d. Television advertisements</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">124.</span>Apple's online store for mobile software is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q124" value="a"><span class="option-label">a. Google Play</span></label></li>
+    <li><label class="option"><input type="radio" name="q124" value="b"><span class="option-label">b. App Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q124" value="c"><span class="option-label">c. Microsoft Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q124" value="d"><span class="option-label">d. Amazon Apps</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">125.</span>Microsoft's online store for software is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q125" value="a"><span class="option-label">a. App Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q125" value="b"><span class="option-label">b. Google Play</span></label></li>
+    <li><label class="option"><input type="radio" name="q125" value="c"><span class="option-label">c. Microsoft Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q125" value="d"><span class="option-label">d. Apple Music</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">126.</span>Google's online site for mobile software is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q126" value="a"><span class="option-label">a. App Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q126" value="b"><span class="option-label">b. Microsoft Store</span></label></li>
+    <li><label class="option"><input type="radio" name="q126" value="c"><span class="option-label">c. Google Play</span></label></li>
+    <li><label class="option"><input type="radio" name="q126" value="d"><span class="option-label">d. Google Search</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">127.</span>Productivity software enables you to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q127" value="a"><span class="option-label">a. Only play games</span></label></li>
+    <li><label class="option"><input type="radio" name="q127" value="b"><span class="option-label">b. Perform various tasks required at home, school, and business</span></label></li>
+    <li><label class="option"><input type="radio" name="q127" value="c"><span class="option-label">c. Only browse the web</span></label></li>
+    <li><label class="option"><input type="radio" name="q127" value="d"><span class="option-label">d. Only stream movies</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">128.</span>Which of the following is NOT one of the main types of productivity software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q128" value="a"><span class="option-label">a. Word processing</span></label></li>
+    <li><label class="option"><input type="radio" name="q128" value="b"><span class="option-label">b. Spreadsheet analysis</span></label></li>
+    <li><label class="option"><input type="radio" name="q128" value="c"><span class="option-label">c. Database management</span></label></li>
+    <li><label class="option"><input type="radio" name="q128" value="d"><span class="option-label">d. Antivirus scanning</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">129.</span>Microsoft Office and Apple iWork are examples of which kind of productivity software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q129" value="a"><span class="option-label">a. Open source</span></label></li>
+    <li><label class="option"><input type="radio" name="q129" value="b"><span class="option-label">b. Web-based</span></label></li>
+    <li><label class="option"><input type="radio" name="q129" value="c"><span class="option-label">c. Proprietary</span></label></li>
+    <li><label class="option"><input type="radio" name="q129" value="d"><span class="option-label">d. Antivirus</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">130.</span>LibreOffice is an example of which kind of productivity software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q130" value="a"><span class="option-label">a. Commercial</span></label></li>
+    <li><label class="option"><input type="radio" name="q130" value="b"><span class="option-label">b. Open source</span></label></li>
+    <li><label class="option"><input type="radio" name="q130" value="c"><span class="option-label">c. Proprietary</span></label></li>
+    <li><label class="option"><input type="radio" name="q130" value="d"><span class="option-label">d. Web-based only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">131.</span>Microsoft Office on the web and Google Workspace are examples of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q131" value="a"><span class="option-label">a. Proprietary installed software</span></label></li>
+    <li><label class="option"><input type="radio" name="q131" value="b"><span class="option-label">b. Open source software</span></label></li>
+    <li><label class="option"><input type="radio" name="q131" value="c"><span class="option-label">c. Web-based productivity software</span></label></li>
+    <li><label class="option"><input type="radio" name="q131" value="d"><span class="option-label">d. Hardware components</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">132.</span>Word processing software is used to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q132" value="a"><span class="option-label">a. Perform calculations</span></label></li>
+    <li><label class="option"><input type="radio" name="q132" value="b"><span class="option-label">b. Create and edit documents</span></label></li>
+    <li><label class="option"><input type="radio" name="q132" value="c"><span class="option-label">c. Manage databases</span></label></li>
+    <li><label class="option"><input type="radio" name="q132" value="d"><span class="option-label">d. Create slideshows</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">133.</span>Which of the following is NOT an example of a document created with word processing software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q133" value="a"><span class="option-label">a. Research papers</span></label></li>
+    <li><label class="option"><input type="radio" name="q133" value="b"><span class="option-label">b. Class notes</span></label></li>
+    <li><label class="option"><input type="radio" name="q133" value="c"><span class="option-label">c. Résumés and CVs</span></label></li>
+    <li><label class="option"><input type="radio" name="q133" value="d"><span class="option-label">d. Spreadsheet calculations</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">134.</span>Which of the following is an example of word processing software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q134" value="a"><span class="option-label">a. Microsoft Excel</span></label></li>
+    <li><label class="option"><input type="radio" name="q134" value="b"><span class="option-label">b. Microsoft Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q134" value="c"><span class="option-label">c. Microsoft PowerPoint</span></label></li>
+    <li><label class="option"><input type="radio" name="q134" value="d"><span class="option-label">d. Microsoft Access</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">135.</span>Which of the following is the OPEN SOURCE word processor?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q135" value="a"><span class="option-label">a. Microsoft Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q135" value="b"><span class="option-label">b. LibreOffice Writer</span></label></li>
+    <li><label class="option"><input type="radio" name="q135" value="c"><span class="option-label">c. Google Docs (web-based)</span></label></li>
+    <li><label class="option"><input type="radio" name="q135" value="d"><span class="option-label">d. Apple Pages</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">136.</span>Which of the following is the WEB-BASED word processor from Google?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q136" value="a"><span class="option-label">a. Microsoft Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q136" value="b"><span class="option-label">b. LibreOffice Writer</span></label></li>
+    <li><label class="option"><input type="radio" name="q136" value="c"><span class="option-label">c. Google Docs</span></label></li>
+    <li><label class="option"><input type="radio" name="q136" value="d"><span class="option-label">d. Apple Pages</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">137.</span>Spreadsheet software is used to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q137" value="a"><span class="option-label">a. Edit documents</span></label></li>
+    <li><label class="option"><input type="radio" name="q137" value="b"><span class="option-label">b. Perform calculations and numerical analyses</span></label></li>
+    <li><label class="option"><input type="radio" name="q137" value="c"><span class="option-label">c. Create databases</span></label></li>
+    <li><label class="option"><input type="radio" name="q137" value="d"><span class="option-label">d. Build operating systems</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">138.</span>Which of the following is NOT one of the data types on spreadsheets mentioned in the slides?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q138" value="a"><span class="option-label">a. Text (letters, numbers, symbols, spaces)</span></label></li>
+    <li><label class="option"><input type="radio" name="q138" value="b"><span class="option-label">b. Formulas (equations using addition, subtraction, etc.)</span></label></li>
+    <li><label class="option"><input type="radio" name="q138" value="c"><span class="option-label">c. Functions (such as sum and average)</span></label></li>
+    <li><label class="option"><input type="radio" name="q138" value="d"><span class="option-label">d. Videos</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">139.</span>Microsoft Excel is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q139" value="a"><span class="option-label">a. Word processing software</span></label></li>
+    <li><label class="option"><input type="radio" name="q139" value="b"><span class="option-label">b. Spreadsheet software</span></label></li>
+    <li><label class="option"><input type="radio" name="q139" value="c"><span class="option-label">c. Database software</span></label></li>
+    <li><label class="option"><input type="radio" name="q139" value="d"><span class="option-label">d. Presentation software</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">140.</span>Google Sheets is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q140" value="a"><span class="option-label">a. Database software</span></label></li>
+    <li><label class="option"><input type="radio" name="q140" value="b"><span class="option-label">b. Spreadsheet software (web-based)</span></label></li>
+    <li><label class="option"><input type="radio" name="q140" value="c"><span class="option-label">c. Operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q140" value="d"><span class="option-label">d. Antivirus</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">141.</span>LibreOffice Calc is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q141" value="a"><span class="option-label">a. Word processing software</span></label></li>
+    <li><label class="option"><input type="radio" name="q141" value="b"><span class="option-label">b. Open-source spreadsheet software</span></label></li>
+    <li><label class="option"><input type="radio" name="q141" value="c"><span class="option-label">c. A web browser</span></label></li>
+    <li><label class="option"><input type="radio" name="q141" value="d"><span class="option-label">d. A presentation tool</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">142.</span>Presentation software is used to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q142" value="a"><span class="option-label">a. Run the operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q142" value="b"><span class="option-label">b. Combine a variety of visual objects to create attractive, visually interesting presentations</span></label></li>
+    <li><label class="option"><input type="radio" name="q142" value="c"><span class="option-label">c. Perform numerical calculations</span></label></li>
+    <li><label class="option"><input type="radio" name="q142" value="d"><span class="option-label">d. Manage databases</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">143.</span>Which of the following is an example of presentation software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q143" value="a"><span class="option-label">a. Microsoft Excel</span></label></li>
+    <li><label class="option"><input type="radio" name="q143" value="b"><span class="option-label">b. Microsoft PowerPoint</span></label></li>
+    <li><label class="option"><input type="radio" name="q143" value="c"><span class="option-label">c. Microsoft Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q143" value="d"><span class="option-label">d. Microsoft Access</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">144.</span>LibreOffice Impress is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q144" value="a"><span class="option-label">a. Word processing software</span></label></li>
+    <li><label class="option"><input type="radio" name="q144" value="b"><span class="option-label">b. Spreadsheet software</span></label></li>
+    <li><label class="option"><input type="radio" name="q144" value="c"><span class="option-label">c. Open-source presentation software</span></label></li>
+    <li><label class="option"><input type="radio" name="q144" value="d"><span class="option-label">d. Database software</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">145.</span>Google Slides is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q145" value="a"><span class="option-label">a. Spreadsheet software</span></label></li>
+    <li><label class="option"><input type="radio" name="q145" value="b"><span class="option-label">b. Web-based presentation software</span></label></li>
+    <li><label class="option"><input type="radio" name="q145" value="c"><span class="option-label">c. Operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q145" value="d"><span class="option-label">d. Antivirus</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">146.</span>Database software programs let you:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q146" value="a"><span class="option-label">a. Edit photos</span></label></li>
+    <li><label class="option"><input type="radio" name="q146" value="b"><span class="option-label">b. Store and organize data</span></label></li>
+    <li><label class="option"><input type="radio" name="q146" value="c"><span class="option-label">c. Make phone calls</span></label></li>
+    <li><label class="option"><input type="radio" name="q146" value="d"><span class="option-label">d. Run the operating system</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">147.</span>Traditional databases are organized into:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q147" value="a"><span class="option-label">a. Pages, images, songs</span></label></li>
+    <li><label class="option"><input type="radio" name="q147" value="b"><span class="option-label">b. Fields, records, and tables</span></label></li>
+    <li><label class="option"><input type="radio" name="q147" value="c"><span class="option-label">c. Cells, charts, and graphs</span></label></li>
+    <li><label class="option"><input type="radio" name="q147" value="d"><span class="option-label">d. Folders only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">148.</span>In a database, a 'field' is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q148" value="a"><span class="option-label">a. A group of records</span></label></li>
+    <li><label class="option"><input type="radio" name="q148" value="b"><span class="option-label">b. A data category</span></label></li>
+    <li><label class="option"><input type="radio" name="q148" value="c"><span class="option-label">c. A group of tables</span></label></li>
+    <li><label class="option"><input type="radio" name="q148" value="d"><span class="option-label">d. A type of formula</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">149.</span>In a database, a 'record' is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q149" value="a"><span class="option-label">a. A data category only</span></label></li>
+    <li><label class="option"><input type="radio" name="q149" value="b"><span class="option-label">b. A group of related fields</span></label></li>
+    <li><label class="option"><input type="radio" name="q149" value="c"><span class="option-label">c. A type of chart</span></label></li>
+    <li><label class="option"><input type="radio" name="q149" value="d"><span class="option-label">d. A formula</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">150.</span>In a database, a 'table' is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q150" value="a"><span class="option-label">a. A single field only</span></label></li>
+    <li><label class="option"><input type="radio" name="q150" value="b"><span class="option-label">b. A group of related records</span></label></li>
+    <li><label class="option"><input type="radio" name="q150" value="c"><span class="option-label">c. A type of audio file</span></label></li>
+    <li><label class="option"><input type="radio" name="q150" value="d"><span class="option-label">d. A printer connection</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">151.</span>Microsoft Access is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q151" value="a"><span class="option-label">a. Word processing software</span></label></li>
+    <li><label class="option"><input type="radio" name="q151" value="b"><span class="option-label">b. Spreadsheet software</span></label></li>
+    <li><label class="option"><input type="radio" name="q151" value="c"><span class="option-label">c. Database software</span></label></li>
+    <li><label class="option"><input type="radio" name="q151" value="d"><span class="option-label">d. Operating system</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">152.</span>Oracle is an example of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q152" value="a"><span class="option-label">a. A web browser</span></label></li>
+    <li><label class="option"><input type="radio" name="q152" value="b"><span class="option-label">b. Database software</span></label></li>
+    <li><label class="option"><input type="radio" name="q152" value="c"><span class="option-label">c. An operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q152" value="d"><span class="option-label">d. A spreadsheet tool</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">153.</span>Project and collaborative software is used when:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q153" value="a"><span class="option-label">a. Working alone</span></label></li>
+    <li><label class="option"><input type="radio" name="q153" value="b"><span class="option-label">b. Working remotely with team members</span></label></li>
+    <li><label class="option"><input type="radio" name="q153" value="c"><span class="option-label">c. Cleaning the computer</span></label></li>
+    <li><label class="option"><input type="radio" name="q153" value="d"><span class="option-label">d. Installing hardware</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">154.</span>Which of the following is an example of project and collaborative software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q154" value="a"><span class="option-label">a. Microsoft Teams</span></label></li>
+    <li><label class="option"><input type="radio" name="q154" value="b"><span class="option-label">b. Microsoft Excel</span></label></li>
+    <li><label class="option"><input type="radio" name="q154" value="c"><span class="option-label">c. Adobe Photoshop</span></label></li>
+    <li><label class="option"><input type="radio" name="q154" value="d"><span class="option-label">d. Microsoft Access</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">155.</span>Zoom is an example of project and collaborative software.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q155" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q155" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">156.</span>OneNote is an example of which type of productivity software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q156" value="a"><span class="option-label">a. Word processing</span></label></li>
+    <li><label class="option"><input type="radio" name="q156" value="b"><span class="option-label">b. Spreadsheet</span></label></li>
+    <li><label class="option"><input type="radio" name="q156" value="c"><span class="option-label">c. Note-taking</span></label></li>
+    <li><label class="option"><input type="radio" name="q156" value="d"><span class="option-label">d. Database</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">157.</span>Outlook is an example of which type of productivity software?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q157" value="a"><span class="option-label">a. Database</span></label></li>
+    <li><label class="option"><input type="radio" name="q157" value="b"><span class="option-label">b. Spreadsheet</span></label></li>
+    <li><label class="option"><input type="radio" name="q157" value="c"><span class="option-label">c. PIM/E-mail</span></label></li>
+    <li><label class="option"><input type="radio" name="q157" value="d"><span class="option-label">d. Presentation</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">158.</span>In Apple iWork, the word processor is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q158" value="a"><span class="option-label">a. Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q158" value="b"><span class="option-label">b. Pages</span></label></li>
+    <li><label class="option"><input type="radio" name="q158" value="c"><span class="option-label">c. Writer</span></label></li>
+    <li><label class="option"><input type="radio" name="q158" value="d"><span class="option-label">d. Docs</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">159.</span>In Apple iWork, the spreadsheet is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q159" value="a"><span class="option-label">a. Excel</span></label></li>
+    <li><label class="option"><input type="radio" name="q159" value="b"><span class="option-label">b. Numbers</span></label></li>
+    <li><label class="option"><input type="radio" name="q159" value="c"><span class="option-label">c. Calc</span></label></li>
+    <li><label class="option"><input type="radio" name="q159" value="d"><span class="option-label">d. Sheets</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">160.</span>In Apple iWork, the presentation tool is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q160" value="a"><span class="option-label">a. PowerPoint</span></label></li>
+    <li><label class="option"><input type="radio" name="q160" value="b"><span class="option-label">b. Keynote</span></label></li>
+    <li><label class="option"><input type="radio" name="q160" value="c"><span class="option-label">c. Impress</span></label></li>
+    <li><label class="option"><input type="radio" name="q160" value="d"><span class="option-label">d. Slides</span></label></li>
+  </ul>
+</div>
+
+<div class="section-header"><h2>Chapter 5 — System Software, Utilities, and File Management</h2><div class="section-meta">Meeting 4 · 60 questions</div></div>
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">161.</span>System software is the set of programs that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q161" value="a"><span class="option-label">a. Helps end users write essays</span></label></li>
+    <li><label class="option"><input type="radio" name="q161" value="b"><span class="option-label">b. Helps run the computer and coordinates instructions between application software and the computer's hardware devices</span></label></li>
+    <li><label class="option"><input type="radio" name="q161" value="c"><span class="option-label">c. Plays games only</span></label></li>
+    <li><label class="option"><input type="radio" name="q161" value="d"><span class="option-label">d. Browses the web only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">162.</span>System software consists of two primary types of programs:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q162" value="a"><span class="option-label">a. Word processors and spreadsheets</span></label></li>
+    <li><label class="option"><input type="radio" name="q162" value="b"><span class="option-label">b. Operating system and utility programs</span></label></li>
+    <li><label class="option"><input type="radio" name="q162" value="c"><span class="option-label">c. Browsers and email clients</span></label></li>
+    <li><label class="option"><input type="radio" name="q162" value="d"><span class="option-label">d. Antivirus and presentation tools</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">163.</span>An operating system (OS) is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q163" value="a"><span class="option-label">a. A single program that does everything</span></label></li>
+    <li><label class="option"><input type="radio" name="q163" value="b"><span class="option-label">b. A group of programs that controls how your computer functions</span></label></li>
+    <li><label class="option"><input type="radio" name="q163" value="c"><span class="option-label">c. A type of monitor</span></label></li>
+    <li><label class="option"><input type="radio" name="q163" value="d"><span class="option-label">d. A USB device</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">164.</span>Utility programs are:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q164" value="a"><span class="option-label">a. Large applications that replace the OS</span></label></li>
+    <li><label class="option"><input type="radio" name="q164" value="b"><span class="option-label">b. Small applications that perform special functions on the computer</span></label></li>
+    <li><label class="option"><input type="radio" name="q164" value="c"><span class="option-label">c. Hardware components</span></label></li>
+    <li><label class="option"><input type="radio" name="q164" value="d"><span class="option-label">d. Operating systems</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">165.</span>The role of the operating system is critical; a computer can't operate without it.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q165" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q165" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">166.</span>Which of the following is NOT one of the primary functions of the OS?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q166" value="a"><span class="option-label">a. Manages the computer's hardware</span></label></li>
+    <li><label class="option"><input type="radio" name="q166" value="b"><span class="option-label">b. Provides a consistent means for application software to work with the CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q166" value="c"><span class="option-label">c. Manages, schedules, and coordinates tasks</span></label></li>
+    <li><label class="option"><input type="radio" name="q166" value="d"><span class="option-label">d. Designs the computer's circuit board</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">167.</span>The user interface provided by the OS includes:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q167" value="a"><span class="option-label">a. Just the CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q167" value="b"><span class="option-label">b. The desktop, icons, and menus</span></label></li>
+    <li><label class="option"><input type="radio" name="q167" value="c"><span class="option-label">c. Only the keyboard</span></label></li>
+    <li><label class="option"><input type="radio" name="q167" value="d"><span class="option-label">d. Only the printer</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">168.</span>Which of the following is NOT one of the top three operating systems for personal computers mentioned in the chapter?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q168" value="a"><span class="option-label">a. Microsoft Windows</span></label></li>
+    <li><label class="option"><input type="radio" name="q168" value="b"><span class="option-label">b. Apple's macOS</span></label></li>
+    <li><label class="option"><input type="radio" name="q168" value="c"><span class="option-label">c. Linux</span></label></li>
+    <li><label class="option"><input type="radio" name="q168" value="d"><span class="option-label">d. Android</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">169.</span>Microsoft Windows runs on:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q169" value="a"><span class="option-label">a. Only mainframes</span></label></li>
+    <li><label class="option"><input type="radio" name="q169" value="b"><span class="option-label">b. Laptops, tablets, desktops, all-in-ones</span></label></li>
+    <li><label class="option"><input type="radio" name="q169" value="c"><span class="option-label">c. Only smartphones</span></label></li>
+    <li><label class="option"><input type="radio" name="q169" value="d"><span class="option-label">d. Only servers</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">170.</span>macOS is developed by:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q170" value="a"><span class="option-label">a. Microsoft</span></label></li>
+    <li><label class="option"><input type="radio" name="q170" value="b"><span class="option-label">b. Google</span></label></li>
+    <li><label class="option"><input type="radio" name="q170" value="c"><span class="option-label">c. Apple</span></label></li>
+    <li><label class="option"><input type="radio" name="q170" value="d"><span class="option-label">d. Open source community</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">171.</span>Android is an operating system developed by:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q171" value="a"><span class="option-label">a. Microsoft</span></label></li>
+    <li><label class="option"><input type="radio" name="q171" value="b"><span class="option-label">b. Apple</span></label></li>
+    <li><label class="option"><input type="radio" name="q171" value="c"><span class="option-label">c. Google</span></label></li>
+    <li><label class="option"><input type="radio" name="q171" value="d"><span class="option-label">d. Open source</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">172.</span>Android is available on:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q172" value="a"><span class="option-label">a. Mainframes only</span></label></li>
+    <li><label class="option"><input type="radio" name="q172" value="b"><span class="option-label">b. Smartphones and tablets</span></label></li>
+    <li><label class="option"><input type="radio" name="q172" value="c"><span class="option-label">c. Only Chromebooks</span></label></li>
+    <li><label class="option"><input type="radio" name="q172" value="d"><span class="option-label">d. Only desktops</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">173.</span>Linux is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q173" value="a"><span class="option-label">a. Proprietary by Microsoft</span></label></li>
+    <li><label class="option"><input type="radio" name="q173" value="b"><span class="option-label">b. Open source, available on laptops, desktops, and tablets</span></label></li>
+    <li><label class="option"><input type="radio" name="q173" value="c"><span class="option-label">c. Made by Apple</span></label></li>
+    <li><label class="option"><input type="radio" name="q173" value="d"><span class="option-label">d. Only for smartphones</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">174.</span>Chrome OS is developed by ______ and runs on Chromebooks.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q174" value="a"><span class="option-label">a. Microsoft</span></label></li>
+    <li><label class="option"><input type="radio" name="q174" value="b"><span class="option-label">b. Apple</span></label></li>
+    <li><label class="option"><input type="radio" name="q174" value="c"><span class="option-label">c. Google</span></label></li>
+    <li><label class="option"><input type="radio" name="q174" value="d"><span class="option-label">d. Open source community</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">175.</span>Google Chrome OS is a web-based OS where:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q175" value="a"><span class="option-label">a. All files are installed locally</span></label></li>
+    <li><label class="option"><input type="radio" name="q175" value="b"><span class="option-label">b. No files are installed on your device, and the main functionality is provided through a web browser</span></label></li>
+    <li><label class="option"><input type="radio" name="q175" value="c"><span class="option-label">c. There is no browser at all</span></label></li>
+    <li><label class="option"><input type="radio" name="q175" value="d"><span class="option-label">d. All apps are stored offline</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">176.</span>iOS is the operating system used on:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q176" value="a"><span class="option-label">a. Android phones</span></label></li>
+    <li><label class="option"><input type="radio" name="q176" value="b"><span class="option-label">b. Apple iPhones and iPads</span></label></li>
+    <li><label class="option"><input type="radio" name="q176" value="c"><span class="option-label">c. Windows laptops</span></label></li>
+    <li><label class="option"><input type="radio" name="q176" value="d"><span class="option-label">d. Linux machines</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">177.</span>A Real-Time Operating System (RTOS) is required for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q177" value="a"><span class="option-label">a. Browsing the web</span></label></li>
+    <li><label class="option"><input type="radio" name="q177" value="b"><span class="option-label">b. Machines that perform repetitive series of specific tasks in precise time</span></label></li>
+    <li><label class="option"><input type="radio" name="q177" value="c"><span class="option-label">c. Word processing</span></label></li>
+    <li><label class="option"><input type="radio" name="q177" value="d"><span class="option-label">d. Listening to music</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">178.</span>RTOS systems are also called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q178" value="a"><span class="option-label">a. Cloud systems</span></label></li>
+    <li><label class="option"><input type="radio" name="q178" value="b"><span class="option-label">b. Embedded systems</span></label></li>
+    <li><label class="option"><input type="radio" name="q178" value="c"><span class="option-label">c. Web systems</span></label></li>
+    <li><label class="option"><input type="radio" name="q178" value="d"><span class="option-label">d. Office systems</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">179.</span>RTOSs require ______ user interaction.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q179" value="a"><span class="option-label">a. Heavy</span></label></li>
+    <li><label class="option"><input type="radio" name="q179" value="b"><span class="option-label">b. Minimal</span></label></li>
+    <li><label class="option"><input type="radio" name="q179" value="c"><span class="option-label">c. Constant</span></label></li>
+    <li><label class="option"><input type="radio" name="q179" value="d"><span class="option-label">d. Maximum</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">180.</span>Which of the following is NOT an example of a device with an RTOS?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q180" value="a"><span class="option-label">a. Medical equipment</span></label></li>
+    <li><label class="option"><input type="radio" name="q180" value="b"><span class="option-label">b. Cars</span></label></li>
+    <li><label class="option"><input type="radio" name="q180" value="c"><span class="option-label">c. Surveillance systems</span></label></li>
+    <li><label class="option"><input type="radio" name="q180" value="d"><span class="option-label">d. Microsoft Word document</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">181.</span>Point-of-sale machines often use a Real-Time Operating System (RTOS).<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q181" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q181" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">182.</span>The operating system is described as similar to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q182" value="a"><span class="option-label">a. A construction worker</span></label></li>
+    <li><label class="option"><input type="radio" name="q182" value="b"><span class="option-label">b. An orchestra's conductor</span></label></li>
+    <li><label class="option"><input type="radio" name="q182" value="c"><span class="option-label">c. A gardener</span></label></li>
+    <li><label class="option"><input type="radio" name="q182" value="d"><span class="option-label">d. A racecar driver</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">183.</span>A user interface (UI) is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q183" value="a"><span class="option-label">a. A type of CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q183" value="b"><span class="option-label">b. The point of interaction between a user and a device, software, or application, enabling communication and control</span></label></li>
+    <li><label class="option"><input type="radio" name="q183" value="c"><span class="option-label">c. A printer driver</span></label></li>
+    <li><label class="option"><input type="radio" name="q183" value="d"><span class="option-label">d. A USB cable</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">184.</span>Which of the following is NOT a kind of user interface mentioned in the chapter?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q184" value="a"><span class="option-label">a. Command-driven interface</span></label></li>
+    <li><label class="option"><input type="radio" name="q184" value="b"><span class="option-label">b. Menu-driven interface</span></label></li>
+    <li><label class="option"><input type="radio" name="q184" value="c"><span class="option-label">c. Graphical user interface (GUI)</span></label></li>
+    <li><label class="option"><input type="radio" name="q184" value="d"><span class="option-label">d. Mechanical interface</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">185.</span>In a command-driven interface:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q185" value="a"><span class="option-label">a. You click on icons</span></label></li>
+    <li><label class="option"><input type="radio" name="q185" value="b"><span class="option-label">b. You enter commands to communicate with the computer system</span></label></li>
+    <li><label class="option"><input type="radio" name="q185" value="c"><span class="option-label">c. You only use voice</span></label></li>
+    <li><label class="option"><input type="radio" name="q185" value="d"><span class="option-label">d. You use a touchscreen only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">186.</span>Command-driven interfaces:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q186" value="a"><span class="option-label">a. Are very user-friendly</span></label></li>
+    <li><label class="option"><input type="radio" name="q186" value="b"><span class="option-label">b. Require users to memorize commands and syntax and are NOT user-friendly</span></label></li>
+    <li><label class="option"><input type="radio" name="q186" value="c"><span class="option-label">c. Don't require any skill</span></label></li>
+    <li><label class="option"><input type="radio" name="q186" value="d"><span class="option-label">d. Use only graphics</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">187.</span>In a menu-driven interface, you:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q187" value="a"><span class="option-label">a. Type all commands</span></label></li>
+    <li><label class="option"><input type="radio" name="q187" value="b"><span class="option-label">b. Choose commands from menus displayed on the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q187" value="c"><span class="option-label">c. Use only voice</span></label></li>
+    <li><label class="option"><input type="radio" name="q187" value="d"><span class="option-label">d. Only watch video</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">188.</span>Menu-driven interfaces eliminated the need for users to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q188" value="a"><span class="option-label">a. Have a computer</span></label></li>
+    <li><label class="option"><input type="radio" name="q188" value="b"><span class="option-label">b. Know every command, because they could select from a menu</span></label></li>
+    <li><label class="option"><input type="radio" name="q188" value="c"><span class="option-label">c. Use a screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q188" value="d"><span class="option-label">d. Use a keyboard</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">189.</span>Current operating systems mostly use:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q189" value="a"><span class="option-label">a. Command-driven interfaces</span></label></li>
+    <li><label class="option"><input type="radio" name="q189" value="b"><span class="option-label">b. Menu-only interfaces</span></label></li>
+    <li><label class="option"><input type="radio" name="q189" value="c"><span class="option-label">c. Graphical user interfaces (GUIs)</span></label></li>
+    <li><label class="option"><input type="radio" name="q189" value="d"><span class="option-label">d. Punch cards</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">190.</span>GUIs display graphics and use the ______ technology of the mouse and cursor.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q190" value="a"><span class="option-label">a. Voice-activated</span></label></li>
+    <li><label class="option"><input type="radio" name="q190" value="b"><span class="option-label">b. Point-and-click</span></label></li>
+    <li><label class="option"><input type="radio" name="q190" value="c"><span class="option-label">c. Hand-gesture</span></label></li>
+    <li><label class="option"><input type="radio" name="q190" value="d"><span class="option-label">d. Brainwave</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">191.</span>GUIs are described as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q191" value="a"><span class="option-label">a. Difficult and unfriendly</span></label></li>
+    <li><label class="option"><input type="radio" name="q191" value="b"><span class="option-label">b. User-friendly</span></label></li>
+    <li><label class="option"><input type="radio" name="q191" value="c"><span class="option-label">c. Outdated</span></label></li>
+    <li><label class="option"><input type="radio" name="q191" value="d"><span class="option-label">d. Removed from modern systems</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">192.</span>File management is an additional function of the OS that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q192" value="a"><span class="option-label">a. Builds the computer</span></label></li>
+    <li><label class="option"><input type="radio" name="q192" value="b"><span class="option-label">b. Provides an organizational structure to the computer's contents</span></label></li>
+    <li><label class="option"><input type="radio" name="q192" value="c"><span class="option-label">c. Cools the CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q192" value="d"><span class="option-label">d. Plays music</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">193.</span>Windows organizes a computer in a ______ directory structure.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q193" value="a"><span class="option-label">a. Flat</span></label></li>
+    <li><label class="option"><input type="radio" name="q193" value="b"><span class="option-label">b. Hierarchical</span></label></li>
+    <li><label class="option"><input type="radio" name="q193" value="c"><span class="option-label">c. Random</span></label></li>
+    <li><label class="option"><input type="radio" name="q193" value="d"><span class="option-label">d. Circular</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">194.</span>The Windows hierarchical directory structure is composed of:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q194" value="a"><span class="option-label">a. Drives, folders, subfolders, and files</span></label></li>
+    <li><label class="option"><input type="radio" name="q194" value="b"><span class="option-label">b. Only files</span></label></li>
+    <li><label class="option"><input type="radio" name="q194" value="c"><span class="option-label">c. Only folders</span></label></li>
+    <li><label class="option"><input type="radio" name="q194" value="d"><span class="option-label">d. Only drives</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">195.</span>The C: drive is described as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q195" value="a"><span class="option-label">a. A folder inside another drive</span></label></li>
+    <li><label class="option"><input type="radio" name="q195" value="b"><span class="option-label">b. A large filing cabinet in which all files are stored — the top of the filing structure (root directory)</span></label></li>
+    <li><label class="option"><input type="radio" name="q195" value="c"><span class="option-label">c. A type of CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q195" value="d"><span class="option-label">d. A removable USB drive</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">196.</span>The top of the filing structure of a computer is called:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q196" value="a"><span class="option-label">a. The root directory</span></label></li>
+    <li><label class="option"><input type="radio" name="q196" value="b"><span class="option-label">b. The leaf directory</span></label></li>
+    <li><label class="option"><input type="radio" name="q196" value="c"><span class="option-label">c. The branch</span></label></li>
+    <li><label class="option"><input type="radio" name="q196" value="d"><span class="option-label">d. The empty directory</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">197.</span>A file is best defined as:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q197" value="a"><span class="option-label">a. A type of folder</span></label></li>
+    <li><label class="option"><input type="radio" name="q197" value="b"><span class="option-label">b. A collection of program instructions or data that is stored and treated as a single unit</span></label></li>
+    <li><label class="option"><input type="radio" name="q197" value="c"><span class="option-label">c. A USB cable</span></label></li>
+    <li><label class="option"><input type="radio" name="q197" value="d"><span class="option-label">d. A type of monitor</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">198.</span>A folder/subfolder is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q198" value="a"><span class="option-label">a. A single file</span></label></li>
+    <li><label class="option"><input type="radio" name="q198" value="b"><span class="option-label">b. A collection of files</span></label></li>
+    <li><label class="option"><input type="radio" name="q198" value="c"><span class="option-label">c. A type of CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q198" value="d"><span class="option-label">d. A printer</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">199.</span>In Windows, the main tool for finding, viewing, and managing computer contents is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q199" value="a"><span class="option-label">a. Notepad</span></label></li>
+    <li><label class="option"><input type="radio" name="q199" value="b"><span class="option-label">b. File Explorer</span></label></li>
+    <li><label class="option"><input type="radio" name="q199" value="c"><span class="option-label">c. Microsoft Word</span></label></li>
+    <li><label class="option"><input type="radio" name="q199" value="d"><span class="option-label">d. Disk Cleanup</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">200.</span>File Explorer shows the location and contents of every drive, folder, and file.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q200" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q200" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">201.</span>When naming files, an extension indicates:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q201" value="a"><span class="option-label">a. The file's color</span></label></li>
+    <li><label class="option"><input type="radio" name="q201" value="b"><span class="option-label">b. The file type</span></label></li>
+    <li><label class="option"><input type="radio" name="q201" value="c"><span class="option-label">c. The file's size</span></label></li>
+    <li><label class="option"><input type="radio" name="q201" value="d"><span class="option-label">d. The user's name</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">202.</span>Which file extension is used for Microsoft Word 2007 and later documents?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q202" value="a"><span class="option-label">a. .xlsx</span></label></li>
+    <li><label class="option"><input type="radio" name="q202" value="b"><span class="option-label">b. .docx</span></label></li>
+    <li><label class="option"><input type="radio" name="q202" value="c"><span class="option-label">c. .accdb</span></label></li>
+    <li><label class="option"><input type="radio" name="q202" value="d"><span class="option-label">d. .pptx</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">203.</span>Which file extension is used for Microsoft Excel 2007 and later workbooks?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q203" value="a"><span class="option-label">a. .docx</span></label></li>
+    <li><label class="option"><input type="radio" name="q203" value="b"><span class="option-label">b. .xlsx</span></label></li>
+    <li><label class="option"><input type="radio" name="q203" value="c"><span class="option-label">c. .accdb</span></label></li>
+    <li><label class="option"><input type="radio" name="q203" value="d"><span class="option-label">d. .pptx</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">204.</span>Which file extension is used for Microsoft Access 2007 and later databases?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q204" value="a"><span class="option-label">a. .docx</span></label></li>
+    <li><label class="option"><input type="radio" name="q204" value="b"><span class="option-label">b. .xlsx</span></label></li>
+    <li><label class="option"><input type="radio" name="q204" value="c"><span class="option-label">c. .accdb</span></label></li>
+    <li><label class="option"><input type="radio" name="q204" value="d"><span class="option-label">d. .pptx</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="d">
+  <div class="question-text"><span class="qnum">205.</span>Which file extension is used for Microsoft PowerPoint 2007 and later presentations?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q205" value="a"><span class="option-label">a. .docx</span></label></li>
+    <li><label class="option"><input type="radio" name="q205" value="b"><span class="option-label">b. .xlsx</span></label></li>
+    <li><label class="option"><input type="radio" name="q205" value="c"><span class="option-label">c. .accdb</span></label></li>
+    <li><label class="option"><input type="radio" name="q205" value="d"><span class="option-label">d. .pptx</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">206.</span>Which file extension is used for Portable Document Format files?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q206" value="a"><span class="option-label">a. .rtf</span></label></li>
+    <li><label class="option"><input type="radio" name="q206" value="b"><span class="option-label">b. .pdf</span></label></li>
+    <li><label class="option"><input type="radio" name="q206" value="c"><span class="option-label">c. .txt</span></label></li>
+    <li><label class="option"><input type="radio" name="q206" value="d"><span class="option-label">d. .jpg</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">207.</span>Which file extension is used for Rich Text Format documents?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q207" value="a"><span class="option-label">a. .rtf</span></label></li>
+    <li><label class="option"><input type="radio" name="q207" value="b"><span class="option-label">b. .pdf</span></label></li>
+    <li><label class="option"><input type="radio" name="q207" value="c"><span class="option-label">c. .html</span></label></li>
+    <li><label class="option"><input type="radio" name="q207" value="d"><span class="option-label">d. .jpg</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">208.</span>Which file extension(s) are used for HyperText Markup Language web pages?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q208" value="a"><span class="option-label">a. .pdf</span></label></li>
+    <li><label class="option"><input type="radio" name="q208" value="b"><span class="option-label">b. .jpg</span></label></li>
+    <li><label class="option"><input type="radio" name="q208" value="c"><span class="option-label">c. .htm or .html</span></label></li>
+    <li><label class="option"><input type="radio" name="q208" value="d"><span class="option-label">d. .zip</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">209.</span>Which file extension is used for JPEG image files?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q209" value="a"><span class="option-label">a. .pdf</span></label></li>
+    <li><label class="option"><input type="radio" name="q209" value="b"><span class="option-label">b. .jpg</span></label></li>
+    <li><label class="option"><input type="radio" name="q209" value="c"><span class="option-label">c. .rtf</span></label></li>
+    <li><label class="option"><input type="radio" name="q209" value="d"><span class="option-label">d. .accdb</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">210.</span>Which file extension is used for compressed files?<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q210" value="a"><span class="option-label">a. .jpg</span></label></li>
+    <li><label class="option"><input type="radio" name="q210" value="b"><span class="option-label">b. .docx</span></label></li>
+    <li><label class="option"><input type="radio" name="q210" value="c"><span class="option-label">c. .zip</span></label></li>
+    <li><label class="option"><input type="radio" name="q210" value="d"><span class="option-label">d. .pdf</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">211.</span>The .txt extension is for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q211" value="a"><span class="option-label">a. Compressed files</span></label></li>
+    <li><label class="option"><input type="radio" name="q211" value="b"><span class="option-label">b. Plain text — readable by any program that can read text documents</span></label></li>
+    <li><label class="option"><input type="radio" name="q211" value="c"><span class="option-label">c. Images</span></label></li>
+    <li><label class="option"><input type="radio" name="q211" value="d"><span class="option-label">d. Videos</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">212.</span>Utility programs come in three types: included with the OS, sold as stand-alone programs, and offered as freeware.<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q212" value="a"><span class="option-label">True</span></label></li>
+    <li><label class="option"><input type="radio" name="q212" value="b"><span class="option-label">False</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">213.</span>Task Manager is an example of a utility program:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q213" value="a"><span class="option-label">a. Sold as stand-alone</span></label></li>
+    <li><label class="option"><input type="radio" name="q213" value="b"><span class="option-label">b. Included with the OS</span></label></li>
+    <li><label class="option"><input type="radio" name="q213" value="c"><span class="option-label">c. Offered as freeware</span></label></li>
+    <li><label class="option"><input type="radio" name="q213" value="d"><span class="option-label">d. Open source for Linux only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">214.</span>Norton AntiVirus is an example of a utility program:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q214" value="a"><span class="option-label">a. Included with the OS</span></label></li>
+    <li><label class="option"><input type="radio" name="q214" value="b"><span class="option-label">b. Sold as a stand-alone program</span></label></li>
+    <li><label class="option"><input type="radio" name="q214" value="c"><span class="option-label">c. Offered as freeware</span></label></li>
+    <li><label class="option"><input type="radio" name="q214" value="d"><span class="option-label">d. A web browser</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="c">
+  <div class="question-text"><span class="qnum">215.</span>Ad-Aware from Lavasoft is an example of a utility program:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q215" value="a"><span class="option-label">a. Included with the OS</span></label></li>
+    <li><label class="option"><input type="radio" name="q215" value="b"><span class="option-label">b. Sold as a stand-alone program</span></label></li>
+    <li><label class="option"><input type="radio" name="q215" value="c"><span class="option-label">c. Offered as freeware</span></label></li>
+    <li><label class="option"><input type="radio" name="q215" value="d"><span class="option-label">d. An operating system</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">216.</span>Disk Cleanup is a Windows utility program that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q216" value="a"><span class="option-label">a. Removes unnecessary files from a hard drive</span></label></li>
+    <li><label class="option"><input type="radio" name="q216" value="b"><span class="option-label">b. Adds files to a hard drive</span></label></li>
+    <li><label class="option"><input type="radio" name="q216" value="c"><span class="option-label">c. Encrypts the hard drive</span></label></li>
+    <li><label class="option"><input type="radio" name="q216" value="d"><span class="option-label">d. Plays music</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">217.</span>Task Manager is used to:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q217" value="a"><span class="option-label">a. Cool the CPU</span></label></li>
+    <li><label class="option"><input type="radio" name="q217" value="b"><span class="option-label">b. Check on a program that has stopped working or to exit it</span></label></li>
+    <li><label class="option"><input type="radio" name="q217" value="c"><span class="option-label">c. Burn CDs</span></label></li>
+    <li><label class="option"><input type="radio" name="q217" value="d"><span class="option-label">d. Print documents</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">218.</span>Disk Defragmenter rearranges fragmented data so that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q218" value="a"><span class="option-label">a. Files are deleted</span></label></li>
+    <li><label class="option"><input type="radio" name="q218" value="b"><span class="option-label">b. Related file pieces are unified</span></label></li>
+    <li><label class="option"><input type="radio" name="q218" value="c"><span class="option-label">c. The hard drive is reformatted</span></label></li>
+    <li><label class="option"><input type="radio" name="q218" value="d"><span class="option-label">d. All files become read-only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">219.</span>Accessibility utilities are designed for:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q219" value="a"><span class="option-label">a. Hackers only</span></label></li>
+    <li><label class="option"><input type="radio" name="q219" value="b"><span class="option-label">b. Users with special needs</span></label></li>
+    <li><label class="option"><input type="radio" name="q219" value="c"><span class="option-label">c. Server administrators only</span></label></li>
+    <li><label class="option"><input type="radio" name="q219" value="d"><span class="option-label">d. Game developers only</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">220.</span>Magnifier is a Windows accessibility utility that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q220" value="a"><span class="option-label">a. Reads text aloud</span></label></li>
+    <li><label class="option"><input type="radio" name="q220" value="b"><span class="option-label">b. Creates a separate window that displays a magnified portion of the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q220" value="c"><span class="option-label">c. Connects to a printer</span></label></li>
+    <li><label class="option"><input type="radio" name="q220" value="d"><span class="option-label">d. Encrypts files</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">221.</span>Narrator is a Windows accessibility utility that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q221" value="a"><span class="option-label">a. Magnifies the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q221" value="b"><span class="option-label">b. Reads what is on the screen and can read window contents, menu options, or text you have typed</span></label></li>
+    <li><label class="option"><input type="radio" name="q221" value="c"><span class="option-label">c. Edits videos</span></label></li>
+    <li><label class="option"><input type="radio" name="q221" value="d"><span class="option-label">d. Cleans the disk</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">222.</span>Speech Recognition is a Windows accessibility utility that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q222" value="a"><span class="option-label">a. Reads text aloud</span></label></li>
+    <li><label class="option"><input type="radio" name="q222" value="b"><span class="option-label">b. Allows you to dictate text and control your computer by voice</span></label></li>
+    <li><label class="option"><input type="radio" name="q222" value="c"><span class="option-label">c. Magnifies the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q222" value="d"><span class="option-label">d. Compresses files</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="a">
+  <div class="question-text"><span class="qnum">223.</span>On-Screen Keyboard is a Windows accessibility utility that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q223" value="a"><span class="option-label">a. Allows you to enter text with a pointing device</span></label></li>
+    <li><label class="option"><input type="radio" name="q223" value="b"><span class="option-label">b. Reads the screen aloud</span></label></li>
+    <li><label class="option"><input type="radio" name="q223" value="c"><span class="option-label">c. Removes viruses</span></label></li>
+    <li><label class="option"><input type="radio" name="q223" value="d"><span class="option-label">d. Defragments the disk</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">224.</span>High Contrast is a Windows accessibility utility that:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q224" value="a"><span class="option-label">a. Encrypts the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q224" value="b"><span class="option-label">b. Provides color schemes that invert screen colors for people with limited vision</span></label></li>
+    <li><label class="option"><input type="radio" name="q224" value="c"><span class="option-label">c. Magnifies the screen</span></label></li>
+    <li><label class="option"><input type="radio" name="q224" value="d"><span class="option-label">d. Reads aloud</span></label></li>
+  </ul>
+</div>
+
+<div class="question-card" data-correct="b">
+  <div class="question-text"><span class="qnum">225.</span>The main component of system software is:<span class="required">*</span></div>
+  <ul class="options">
+    <li><label class="option"><input type="radio" name="q225" value="a"><span class="option-label">a. Utility programs</span></label></li>
+    <li><label class="option"><input type="radio" name="q225" value="b"><span class="option-label">b. The operating system</span></label></li>
+    <li><label class="option"><input type="radio" name="q225" value="c"><span class="option-label">c. Antivirus programs</span></label></li>
+    <li><label class="option"><input type="radio" name="q225" value="d"><span class="option-label">d. Office productivity tools</span></label></li>
+  </ul>
+</div>
+
+</form>
+
+<div class="submit-bar">
+  <div class="progress-text"><strong id="progress-count">0</strong> of <strong id="total-count">0</strong> answered</div>
+  <div class="btn-group">
+    <button type="button" class="btn btn-secondary" id="clear-btn">Clear form</button>
+    <button type="button" class="btn btn-primary" id="submit-btn">Submit</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById('quiz-form');
+  const cards = form.querySelectorAll('.question-card');
+  const progressCount = document.getElementById('progress-count');
+  const totalCount = document.getElementById('total-count');
+  const submitBtn = document.getElementById('submit-btn');
+  const clearBtn = document.getElementById('clear-btn');
+  const scorePanel = document.getElementById('score-panel');
+  let submitted = false;
+
+  totalCount.textContent = cards.length;
+
+  function updateProgress() {
+    if (submitted) return;
+    let answered = 0;
+    cards.forEach(card => {
+      const inputs = card.querySelectorAll('input[type="radio"]');
+      if (Array.from(inputs).some(i => i.checked)) answered++;
+    });
+    progressCount.textContent = answered;
+  }
+
+  form.addEventListener('change', updateProgress);
+
+  clearBtn.addEventListener('click', () => {
+    if (submitted) {
+      form.querySelectorAll('input[type="radio"]').forEach(i => { i.disabled = false; i.checked = false; });
+      cards.forEach(c => {
+        c.classList.remove('correct', 'wrong', 'skipped');
+        c.querySelectorAll('.option').forEach(o => o.classList.remove('user-correct', 'user-wrong', 'correct-answer'));
+      });
+      scorePanel.classList.remove('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      submitted = false;
+    } else {
+      form.querySelectorAll('input[type="radio"]:checked').forEach(i => i.checked = false);
+    }
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  submitBtn.addEventListener('click', () => {
+    if (submitted) return;
+    let correct = 0, wrong = 0, skipped = 0;
+
+    cards.forEach((card) => {
+      const correctVal = card.dataset.correct;
+      const inputs = card.querySelectorAll('input[type="radio"]');
+      const checked = Array.from(inputs).find(i => i.checked);
+      const options = card.querySelectorAll('.option');
+
+      if (!checked) {
+        skipped++;
+        card.classList.add('skipped');
+        options.forEach(opt => {
+          const inp = opt.querySelector('input');
+          if (inp.value === correctVal) opt.classList.add('correct-answer');
+        });
+      } else if (checked.value === correctVal) {
+        correct++;
+        card.classList.add('correct');
+        const lbl = checked.closest('.option');
+        lbl.classList.add('user-correct');
+      } else {
+        wrong++;
+        card.classList.add('wrong');
+        const lbl = checked.closest('.option');
+        lbl.classList.add('user-wrong');
+        options.forEach(opt => {
+          const inp = opt.querySelector('input');
+          if (inp.value === correctVal) opt.classList.add('correct-answer');
+        });
+      }
+
+      inputs.forEach(i => i.disabled = true);
+    });
+
+    const total = cards.length;
+    const pct = Math.round((correct / total) * 100);
+    document.getElementById('score-big').textContent = `${correct} / ${total}`;
+    document.getElementById('score-pct').textContent = `${pct}%`;
+    document.getElementById('b-correct').textContent = correct;
+    document.getElementById('b-wrong').textContent = wrong;
+    document.getElementById('b-skipped').textContent = skipped;
+    scorePanel.classList.add('show');
+
+    submitted = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitted';
+
+    setTimeout(() => scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  });
+
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
